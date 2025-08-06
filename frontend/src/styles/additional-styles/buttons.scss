@@ -1,0 +1,108 @@
+// Base button styles
+.btn {
+	@apply inline-flex items-center justify-center gap-2 cursor-pointer;
+
+	// Icon base styles
+	.icon {
+		@apply shrink-0;
+		font-size: 1.2rem;
+		line-height: 0;
+	}
+
+	// Icon only button
+	&-icon-only {
+		@apply rounded-lg p-0;
+
+		.icon {
+			@apply m-0;
+		}
+	}
+
+	// Rounded button
+	&-rounded {
+		@apply rounded-full;
+	}
+
+	// Button sizes
+	&-xs {
+		@apply gap-2 h-[1.625rem] px-2;
+		.icon {
+			font-size: 0.8rem;
+		}
+		&.btn-icon-only {
+			@apply w-[1.625rem] p-0;
+		}
+	}
+
+	&-sm {
+		@apply gap-2 h-[1.875rem] px-2.5;
+		.icon {
+			font-size: 1rem;
+		}
+		&.btn-icon-only {
+			@apply w-[1.875rem] p-0;
+		}
+	}
+
+	&-md {
+		@apply gap-2 h-[2.375rem] px-3;
+		.icon {
+			font-size: 1.2rem;
+		}
+		&.btn-icon-only {
+			@apply w-[2.375rem] p-0;
+		}
+	}
+
+	&-lg {
+		@apply gap-2 h-[2.875rem] px-4;
+		.icon {
+			font-size: 1.2rem;
+		}
+		&.btn-icon-only {
+			@apply w-[2.875rem] p-0;
+		}
+	}
+
+	// Button appearances
+	&-primary {
+		@apply bg-gray-900 text-gray-100 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 dark:hover:bg-white;
+	}
+
+	&-secondary {
+		@apply bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600 text-gray-800 dark:text-gray-300;
+	}
+
+	&-tertiary {
+		@apply bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600 text-gray-800 dark:text-gray-300;
+	}
+
+	&-danger {
+		@apply bg-red-500 hover:bg-red-600 text-white;
+	}
+
+	&-danger-outline {
+		@apply bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600 text-red-500;
+	}
+
+	&-success {
+		@apply bg-green-500 hover:bg-green-600 text-white;
+	}
+
+	&-success-outline {
+		@apply bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600 text-green-500;
+	}
+
+	&-flat {
+		@apply relative shadow-none text-slate-500 hover:bg-slate-300/60 hover:shadow-sm;
+	}
+
+	&-flat-outline {
+		@apply relative shadow-none text-slate-500 border border-slate-200 dark:border-slate-700/60 hover:bg-slate-300/60 hover:shadow-sm;
+	}
+
+	// Disabled state
+	&:disabled {
+		@apply border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-300 dark:text-gray-600 cursor-not-allowed;
+	}
+}

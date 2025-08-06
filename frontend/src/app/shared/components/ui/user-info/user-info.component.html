@@ -1,0 +1,14 @@
+<div class="flex items-center gap-2 w-full">
+	<app-avatar [size]="size"></app-avatar>
+	<div class="flex flex-col items-start min-w-0 flex-1">
+		<span
+			class="font-medium text-slate-800 dark:text-slate-100 truncate w-full leading-[normal]"
+			[class]="textClasses"
+		>
+			{{ name }}
+		</span>
+		<span class="font-medium truncate w-full leading-[normal]" [class]="textClasses">
+			{{ email }}
+		</span>
+	</div>
+</div>

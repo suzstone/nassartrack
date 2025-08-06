@@ -1,0 +1,21 @@
+<ng-template
+	cdkConnectedOverlay
+	[cdkConnectedOverlayOrigin]="overlayOrigin"
+	[cdkConnectedOverlayOpen]="isOpen"
+	[cdkConnectedOverlayPositions]="positions || []"
+	[cdkConnectedOverlayPositionStrategy]="positionStrategy!"
+	(detach)="closeOverlay()"
+>
+	<div
+		#overlayElement
+		class="animate__animated animate__fadeIn animate__faster"
+		appClickOutside
+		appScrollOutside
+		[clickOutsideIgnoreElements]="[trigger.elementRef.nativeElement]"
+		(clickOutside)="onClickOutside()"
+		(scrollOutside)="onScrollOutside()"
+		[appLayerIndex]="100"
+	>
+		<ng-content></ng-content>
+	</div>
+</ng-template>

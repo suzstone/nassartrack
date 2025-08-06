@@ -1,0 +1,32 @@
+<ng-template
+	appDevTool
+	[registerTool]="'Layer Index'"
+>
+	<div class="text-xs">
+		<div class="font-medium text-slate-800 mb-2">Layer Index Service</div>
+
+		<div class="flex flex-row gap-2">
+			<ul class="list-none p-0 m-0">
+				<li class="mb-2 p-2 border border-slate-200 rounded bg-slate-50"
+					>Total Elements: {{ elements.length }}</li
+				>
+				<li
+					*ngFor="let element of elements"
+					class="mb-2 p-2 border border-slate-200 rounded bg-slate-50"
+				>
+					<div class="flex flex-col gap-1">
+						<span>Z-Index: {{ element.value }}</span>
+						<span>Order: {{ element.order }}</span>
+						<span>Element: {{ element.element.tagName }}</span>
+						<button
+							(click)="toggleElementBorder(element)"
+							class="mt-2 px-2 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 transition-colors"
+						>
+							{{ element.isHighlighted ? 'Restablecer' : 'Resaltar' }}
+						</button>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</ng-template>

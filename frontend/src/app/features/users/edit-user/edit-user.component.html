@@ -1,0 +1,480 @@
+<div class="flex flex-col h-full px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[96rem] mx-auto">
+  <!-- Page header -->
+  <div class="mb-8">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold">
+        {{ authService.getCurrentUser()?.rol_id === 2 ? 'Editar Cliente' : 'Editar Usuario' }}
+      </h1>
+      <a
+        routerLink="/users"
+        class="btn bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600"
+      >
+        <app-icon icon="fa-solid fa-arrow-left" size="sm"></app-icon>
+        <span class="ml-2">Volver</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading && !userDetails" class="flex w-full h-full items-center justify-center">
+    <div class="max-w-2xl m-auto">
+      <div class="text-center px-4">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-t from-gray-200 to-gray-100 dark:from-gray-700 dark:to-gray-800 mb-4">
+          <app-icon
+            icon="fa-solid fa-spinner"
+            size="xl"
+            color="text-gray-500 dark:text-gray-400"
+            class="animate-spin"
+          ></app-icon>
+        </div>
+        <h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-2">Cargando detalles...</h2>
+        <div class="mb-6 text-gray-600 dark:text-gray-400">
+          Por favor espera mientras se cargan los datos del usuario.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !loading" class="flex w-full h-full items-center justify-center">
+    <div class="max-w-2xl m-auto">
+      <div class="text-center px-4">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-t from-red-200 to-red-100 dark:from-red-700 dark:to-red-800 mb-4">
+          <app-icon
+            icon="fa-solid fa-exclamation-triangle"
+            size="xl"
+            color="text-red-500 dark:text-red-400"
+          ></app-icon>
+        </div>
+        <h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-2">Error al cargar detalles</h2>
+        <div class="mb-6 text-gray-600 dark:text-gray-400">
+          {{ errorMessage }}
+        </div>
+        <app-base-button
+          (click)="loadUserDetails()"
+        >
+          Reintentar
+        </app-base-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access denied -->
+  <div *ngIf="userDetails && !canEditThisUser()" class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-6">
+    <div *ngIf="userId === 1">
+      El super administrador no puede ser editado por razones de seguridad.
+    </div>
+    <div *ngIf="userId !== 1">
+      No tienes permisos para editar este usuario.
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div *ngIf="userDetails && canEditThisUser()" class="space-y-8 mt-8">
+    <div class="bg-white dark:bg-gray-800 shadow-xs rounded-xl p-6">
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+        <!-- Información Personal -->
+        <div>
+          <h2 class="text-xl text-gray-800 dark:text-gray-100 font-bold mb-4">Información Personal</h2>
+          <div class="grid gap-5 md:grid-cols-2">
+
+            <!-- Nombres -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="nombres">
+                Nombres <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="nombres"
+                type="text"
+                formControlName="nombres"
+                class="form-input w-full"
+                placeholder="Ingrese los nombres"
+              >
+              <div *ngIf="userForm.get('nombres')?.invalid && userForm.get('nombres')?.touched" class="text-xs mt-1 text-red-500">
+                Los nombres son requeridos
+              </div>
+            </div>
+
+            <!-- Apellidos -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="apellidos">
+                Apellidos <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="apellidos"
+                type="text"
+                formControlName="apellidos"
+                class="form-input w-full"
+                placeholder="Ingrese los apellidos"
+              >
+              <div *ngIf="userForm.get('apellidos')?.invalid && userForm.get('apellidos')?.touched" class="text-xs mt-1 text-red-500">
+                Los apellidos son requeridos
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="email">
+                Email <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                class="form-input w-full"
+                placeholder="usuario@ejemplo.com"
+              >
+              <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" class="text-xs mt-1 text-red-500">
+                <span *ngIf="userForm.get('email')?.errors?.['required']">El email es requerido</span>
+                <span *ngIf="userForm.get('email')?.errors?.['email']">El email no es válido</span>
+              </div>
+            </div>
+
+            <!-- Teléfono -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="telefono">
+                Teléfono
+              </label>
+              <input
+                id="telefono"
+                type="tel"
+                formControlName="telefono"
+                class="form-input w-full"
+                placeholder="+58 424-123-4567"
+              >
+            </div>
+
+            <!-- Fecha de Nacimiento -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="fecha_nacimiento">
+                Fecha de Nacimiento
+              </label>
+              <input
+                id="fecha_nacimiento"
+                type="date"
+                formControlName="fecha_nacimiento"
+                class="form-input w-full"
+              >
+            </div>
+
+            <!-- Rol - Solo visible para administradores -->
+            <div *appRoleIdBased="1">
+              <label class="block text-sm font-medium mb-1" for="rol_id">
+                Rol <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="rol_id"
+                formControlName="rol_id"
+                (change)="onRoleChange()"
+                class="form-select w-full"
+              >
+                <option value="">Seleccione un rol</option>
+                <option *ngFor="let role of roles" [value]="role.id">
+                  {{ role.nombre }}
+                </option>
+              </select>
+              <div *ngIf="userForm.get('rol_id')?.invalid && userForm.get('rol_id')?.touched && canEditRole" class="text-xs mt-1 text-red-500">
+                El rol es requerido
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Información de Seguridad -->
+        <div>
+          <h2 class="text-xl text-gray-800 dark:text-gray-100 font-bold mb-4">Información de Seguridad</h2>
+          <div class="grid gap-5 md:grid-cols-2">
+
+            <!-- Contraseña -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="password">
+                Nueva Contraseña
+              </label>
+              <input
+                id="password"
+                type="password"
+                formControlName="password"
+                class="form-input w-full"
+                placeholder="Dejar en blanco para mantener la actual"
+              >
+              <div *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched" class="text-xs mt-1 text-red-500">
+                <!-- Sin validaciones de contraseña -->
+              </div>
+            </div>
+
+            <!-- Confirmar Contraseña -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="confirmPassword">
+                Confirmar Nueva Contraseña
+              </label>
+              <input
+                id="confirmPassword"
+                type="password"
+                formControlName="confirmPassword"
+                class="form-input w-full"
+                placeholder="Confirmar nueva contraseña"
+              >
+              <div *ngIf="userForm.get('confirmPassword')?.invalid && userForm.get('confirmPassword')?.touched" class="text-xs mt-1 text-red-500">
+                <span *ngIf="userForm.get('confirmPassword')?.errors?.['required']">Confirma la contraseña</span>
+                <span *ngIf="userForm.get('confirmPassword')?.errors?.['passwordMismatch']">Las contraseñas no coinciden</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Información de Documento -->
+        <div>
+          <h2 class="text-xl text-gray-800 dark:text-gray-100 font-bold mb-4">Información de Documento</h2>
+          <div class="grid gap-5 md:grid-cols-2">
+
+            <!-- Tipo de Documento -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="documento_tipo">
+                Tipo de Documento
+              </label>
+              <select
+                id="documento_tipo"
+                formControlName="documento_tipo"
+                class="form-select w-full"
+              >
+                <option value="">Seleccione tipo</option>
+                <option value="V">Venezolano (V)</option>
+                <option value="E">Extranjero (E)</option>
+                <option value="P">Pasaporte (P)</option>
+              </select>
+            </div>
+
+            <!-- Número de Documento -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="documento_numero">
+                Número de Documento
+              </label>
+              <input
+                id="documento_numero"
+                type="text"
+                formControlName="documento_numero"
+                class="form-input w-full"
+                placeholder="12345678"
+              >
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Dirección -->
+        <div>
+          <h2 class="text-xl text-gray-800 dark:text-gray-100 font-bold mb-4">Dirección</h2>
+          <div>
+            <label class="block text-sm font-medium mb-1" for="direccion">
+              Dirección
+            </label>
+            <textarea
+              id="direccion"
+              formControlName="direccion"
+              rows="3"
+              class="form-input w-full"
+              placeholder="Ingrese la dirección completa"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Campos específicos para Abogados -->
+        <div *ngIf="showAbogadoFields">
+          <h2 class="text-xl text-gray-800 dark:text-gray-100 font-bold mb-4">Información Profesional - Abogado</h2>
+          <div class="grid gap-5 md:grid-cols-2">
+
+            <!-- Número INPRE -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="inpre_numero">
+                Número INPRE
+              </label>
+              <input
+                id="inpre_numero"
+                type="text"
+                formControlName="inpre_numero"
+                class="form-input w-full"
+                placeholder="INPRE-2024-001"
+              >
+            </div>
+
+            <!-- Materia -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="materia">
+                Materia de Especialización
+              </label>
+              <input
+                id="materia"
+                type="text"
+                formControlName="materia"
+                class="form-input w-full"
+                placeholder="Derecho Civil y Comercial"
+              >
+            </div>
+
+            <!-- Universidad -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="universidad">
+                Universidad
+              </label>
+              <input
+                id="universidad"
+                type="text"
+                formControlName="universidad"
+                class="form-input w-full"
+                placeholder="Universidad Santa María"
+              >
+            </div>
+
+            <!-- Años de Experiencia -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="anios_experiencia">
+                Años de Experiencia
+              </label>
+              <input
+                id="anios_experiencia"
+                type="number"
+                formControlName="anios_experiencia"
+                class="form-input w-full"
+                placeholder="5"
+                min="0"
+              >
+            </div>
+
+            <!-- Colegiado -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="colegiado">
+                ¿Está Colegiado?
+              </label>
+              <select
+                id="colegiado"
+                formControlName="colegiado"
+                class="form-select w-full"
+              >
+                <option value="">Seleccione</option>
+                <option [value]="true">Sí</option>
+                <option [value]="false">No</option>
+              </select>
+            </div>
+
+            <!-- Descripción -->
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium mb-1" for="descripcion">
+                Descripción Profesional
+              </label>
+              <textarea
+                id="descripcion"
+                formControlName="descripcion"
+                rows="4"
+                class="form-input w-full"
+                placeholder="Breve descripción de su experiencia y especialidades..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campos específicos para Clientes -->
+        <div *ngIf="showClienteFields">
+          <h2 class="text-xl text-gray-800 dark:text-gray-100 font-bold mb-4">Información Personal - Cliente</h2>
+          <div class="grid gap-5 md:grid-cols-2">
+
+            <!-- Profesión -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="profesion">
+                Profesión
+              </label>
+              <input
+                id="profesion"
+                type="text"
+                formControlName="profesion"
+                class="form-input w-full"
+                placeholder="Ingeniero Industrial"
+              >
+            </div>
+
+            <!-- Estado Civil -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="estado_civil">
+                Estado Civil
+              </label>
+              <select
+                id="estado_civil"
+                formControlName="estado_civil"
+                class="form-select w-full"
+              >
+                <option value="">Seleccione estado civil</option>
+                <option value="Soltero">Soltero</option>
+                <option value="Casado">Casado</option>
+                <option value="Divorciado">Divorciado</option>
+                <option value="Viudo">Viudo</option>
+                <option value="Unión Libre">Unión Libre</option>
+              </select>
+            </div>
+
+            <!-- Empresa -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="empresa">
+                Empresa
+              </label>
+              <input
+                id="empresa"
+                type="text"
+                formControlName="empresa"
+                class="form-input w-full"
+                placeholder="Empresa ABC S.A."
+              >
+            </div>
+
+            <!-- Fuente de Contacto -->
+            <div>
+              <label class="block text-sm font-medium mb-1" for="fuente_contacto">
+                Fuente de Contacto
+              </label>
+              <select
+                id="fuente_contacto"
+                formControlName="fuente_contacto"
+                class="form-select w-full"
+              >
+                <option value="">Seleccione fuente</option>
+                <option value="Referencia de amigo">Referencia de amigo</option>
+                <option value="Búsqueda en internet">Búsqueda en internet</option>
+                <option value="Redes sociales">Redes sociales</option>
+                <option value="Publicidad">Publicidad</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensajes de Error y Éxito -->
+        <div *ngIf="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+          {{ errorMessage }}
+        </div>
+
+        <div *ngIf="successMessage" class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+          {{ successMessage }}
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="flex justify-end gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
+          <app-base-button
+            appearance="flat"
+            (click)="router.navigate(['/users'])"
+            [disabled]="loading"
+          >
+            Cancelar
+          </app-base-button>
+          <app-base-button
+            type="submit"
+            [disabled]="userForm.invalid || loading || !canEditThisUser()"
+          >
+            <app-loader *ngIf="loading" size="sm"></app-loader>
+            <span *ngIf="!loading">Actualizar Usuario</span>
+          </app-base-button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,554 @@
+<div class="h-full flex flex-col px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[96rem] mx-auto">
+	<!-- Mensaje de error desde query params -->
+	<div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+		{{ error }}
+	</div>
+
+	<!-- Encabezado de página -->
+	<div class="sm:flex sm:justify-between sm:items-center mb-8">
+		<!-- Izquierda: Título -->
+		<div class="mb-4 sm:mb-0">
+			<h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold"
+				>{{ getPageTitle() }}</h1
+			>
+		</div>
+
+		<!-- Derecha: Acciones -->
+		<div class="grid grid-flow-col sm:auto-cols-max justify-start sm:justify-end gap-2">
+			<!-- Botón eliminar - Solo visible para administradores y abogados -->
+			<div
+				*appRoleIdBased="[1, 2]"
+				class="table-items-action"
+				[class.hidden]="elementosSeleccionadosCount === 0"
+			>
+				<div class="flex items-center">
+					<div class="hidden xl:block text-sm italic mr-2 whitespace-nowrap"
+						><span class="table-items-count">{{ elementosSeleccionadosCount }}</span>
+						elementos seleccionados</div
+					>
+					<button
+						class="btn bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600 text-red-500"
+						(click)="eliminarSeleccionados()"
+						>Eliminar</button
+					>
+				</div>
+			</div>
+
+			<!-- Botón agregar usuario/cliente - Solo visible para administradores y abogados -->
+			<a
+				*appRoleIdBased="[1, 2]"
+				routerLink="/users/create"
+				class="btn bg-gray-900 text-gray-100 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 dark:hover:bg-white"
+			>
+				<svg
+					class="fill-current shrink-0 xs:hidden"
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M15 7H9V1c0-.6-.4-1-1-1S7 .4 7 1v6H1c-.6 0-1 .4-1 1s.4 1 1 1h6v6c0 .6.4 1 1 1s1-.4 1-1V9h6c.6 0 1-.4 1-1s-.4-1-1-1z"
+					></path>
+				</svg>
+				<span class="max-xs:sr-only">{{ getAddButtonText() }}</span>
+			</a>
+		</div>
+	</div>
+
+	<!-- Barra de navegación y búsqueda -->
+	<div class="bg-white dark:bg-gray-800 shadow-xs rounded-xl px-5 py-4 mb-6">
+		<div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+			<!-- Mobile y xs: Layout vertical con filas independientes -->
+			<div class="flex flex-col gap-4 w-full md:flex-row md:justify-between">
+				<!-- Fila 1: Buscador + Filtros -->
+				<div
+					class="flex flex-col xs:flex-row items-start xs:items-center gap-4 sm:justify-between md:min-w-0"
+				>
+					<!-- Campo de búsqueda -->
+					<div class="group w-full sm:w-auto">
+						<div
+							class="relative overflow-hidden w-full xs:w-[2.375rem] h-[2.375rem] xs:hover:w-full xs:focus-within:w-full xs:[&:has(input:not(:placeholder-shown))]:w-full xs:transition-[width] ease-in-out"
+						>
+							<div class="form-input relative w-full h-full p-0">
+								<label
+									for="action-search"
+									class="sr-only"
+									>Buscar</label
+								>
+								<input
+									id="action-search"
+									class="form-input bg-transparent h-full py-0 pl-[2.375rem] border-0"
+									type="search"
+									placeholder="Buscar..."
+									[(ngModel)]="filtroTexto"
+									(input)="aplicarFiltroTexto($any($event.target).value)"
+									name="search"
+								/>
+								<button
+									class="absolute inset-0 right-auto group w-[2.25rem] h-[2.25rem] flex items-center justify-center"
+									type="button"
+									aria-label="Buscar"
+								>
+									<app-icon
+										icon="fa-solid fa-magnifying-glass"
+										size="sm"
+										color="text-gray-400 dark:text-gray-500 group-hover:text-gray-500 dark:group-hover:text-gray-400"
+									></app-icon>
+								</button>
+							</div>
+						</div>
+					</div>
+
+					<div
+						class="flex flex-col xs:flex-row items-center gap-4 min-w-0 w-full sm:w-auto"
+					>
+						<!-- Selector de rol - Solo visible para administradores -->
+						<div class="flex items-center gap-2 min-w-0 w-full xs:w-auto" *ngIf="!isAbogado()">
+							<button
+								class="form-input inline-flex items-center justify-between cursor-pointer min-w-0 max-w-full w-full"
+								[appBaseOverlayTrigger]="rolOverlay"
+							>
+								<div class="flex items-center min-w-0 flex-1">
+									<div
+										class="w-2 h-2 bg-purple-500 rounded-full mr-2 flex-shrink-0"
+									></div>
+									<span class="truncate">Rol: {{ filtroRolSeleccionado }}</span>
+								</div>
+								<app-icon
+									icon="fa-solid fa-chevron-down"
+									size="sm"
+									color="text-gray-500 dark:text-gray-400"
+									ngClass="ml-2 flex-shrink-0"
+								></app-icon>
+							</button>
+
+							<app-base-overlay
+								#rolOverlay
+								[positions]="[
+									{
+										originX: 'start',
+										originY: 'bottom',
+										overlayX: 'start',
+										overlayY: 'top'
+									}
+								]"
+							>
+								<div
+									class="z-10 min-w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+								>
+									<div
+										class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase pt-1.5 pb-2 px-3"
+									>
+										Roles
+									</div>
+									<ul>
+										<li>
+											<button
+												class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group w-full text-left"
+												(click)="seleccionarRol('')"
+											>
+												<div class="flex items-center gap-2">
+													<app-icon
+														icon="fa-solid fa-filter"
+														size="sm"
+														color="text-gray-500/80 dark:text-gray-400/80"
+													></app-icon>
+													<span>Todos los roles</span>
+												</div>
+												<div>
+													<app-icon
+														icon="fa-regular fa-check"
+														size="sm"
+														color="text-gray-500/80 dark:text-gray-400/80 opacity-0 group-hover:opacity-50"
+														[ngClass]="{
+															'!opacity-100': filtroRol === ''
+														}"
+													></app-icon>
+												</div>
+											</button>
+										</li>
+										<li *ngFor="let rol of rolesDisponibles">
+											<button
+												class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group w-full text-left"
+												(click)="seleccionarRol(rol)"
+											>
+												<div class="flex items-center gap-2">
+													<app-icon
+														icon="fa-solid fa-user-tag"
+														size="sm"
+														[color]="getRolIconColor(rol)"
+													></app-icon>
+													<span>{{ rol }}</span>
+												</div>
+												<div>
+													<app-icon
+														icon="fa-regular fa-check"
+														size="sm"
+														color="text-gray-500/80 dark:text-gray-400/80 opacity-0 group-hover:opacity-50"
+														[ngClass]="{
+															'!opacity-100': filtroRol === rol
+														}"
+													></app-icon>
+												</div>
+											</button>
+										</li>
+									</ul>
+								</div>
+							</app-base-overlay>
+						</div>
+
+
+					</div>
+				</div>
+
+				<!-- Fila 2: Paginación -->
+				<div
+					class="flex flex-col xs:flex-row items-start xs:items-center xs:justify-end gap-4"
+				>
+					<!-- Paginación -->
+					<div
+						class="flex items-center justify-between xs:justify-end gap-4 w-full xs:w-fit md:w-full"
+					>
+						<!-- Información de paginación -->
+						<div class="text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
+							{{ rangoElementos.inicio }} - {{ rangoElementos.fin }} de
+							{{ totalElementos }}
+						</div>
+
+						<!-- Controles de navegación -->
+						<div class="flex items-center gap-2">
+							<app-base-button
+								appearance="flat"
+								icon="fa-solid fa-chevron-left"
+								iconSize="sm"
+								[iconOnly]="true"
+								[disabled]="paginaActual === 1"
+								(click)="paginaAnterior()"
+							></app-base-button>
+							<app-base-button
+								appearance="flat"
+								icon="fa-solid fa-chevron-right"
+								iconSize="sm"
+								[iconOnly]="true"
+								[disabled]="paginaActual === totalPaginas"
+								(click)="paginaSiguiente()"
+							></app-base-button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Tabla -->
+	<div class="bg-white dark:bg-gray-800 shadow-xs rounded-xl overflow-hidden flex-1">
+		<!-- Estado de carga -->
+		<div *ngIf="loading" class="px-4 sm:px-6 lg:px-8 py-8 mx-auto flex w-full h-full items-center justify-center">
+			<div class="max-w-2xl m-auto">
+				<div class="text-center px-4">
+					<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-t from-gray-200 to-gray-100 dark:from-gray-700 dark:to-gray-800 mb-4">
+						<app-icon
+							icon="fa-solid fa-spinner"
+							size="xl"
+							color="text-gray-500 dark:text-gray-400"
+							class="animate-spin"
+						></app-icon>
+					</div>
+					<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-2">Cargando usuarios...</h2>
+					<div class="mb-6 text-gray-600 dark:text-gray-400">
+						Por favor espera mientras se cargan los datos.
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Estado de error -->
+		<div *ngIf="error && !loading" class="px-4 sm:px-6 lg:px-8 py-8 mx-auto flex w-full h-full items-center justify-center">
+			<div class="max-w-2xl m-auto">
+				<div class="text-center px-4">
+					<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-t from-red-200 to-red-100 dark:from-red-700 dark:to-red-800 mb-4">
+						<app-icon
+							icon="fa-solid fa-exclamation-triangle"
+							size="xl"
+							color="text-red-500 dark:text-red-400"
+						></app-icon>
+					</div>
+					<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-2">Error al cargar usuarios</h2>
+					<div class="mb-6 text-gray-600 dark:text-gray-400">
+						{{ error }}
+					</div>
+					<button
+						class="btn bg-gray-900 text-gray-100 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 dark:hover:bg-white"
+						(click)="cargarUsuarios()"
+					>
+						Reintentar
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Estado con datos -->
+		<div *ngIf="usuariosPaginados.length > 0 && !loading && !error">
+			<!-- Tabla -->
+			<div class="overflow-x-auto">
+				<table class="table-auto w-full dark:text-gray-300">
+					<!-- Encabezado de tabla -->
+					<thead
+						class="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/20 border-t border-b border-gray-100 dark:border-gray-700/60"
+					>
+						<tr>
+							<th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap w-px" *appRoleIdBased="[1, 2]">
+								<div class="flex items-center">
+									<label class="inline-flex">
+										<span class="sr-only">Seleccionar todo</span>
+										<input
+											id="parent-checkbox"
+											class="form-checkbox"
+											type="checkbox"
+											[checked]="todosSeleccionados"
+											(change)="seleccionarTodos()"
+										/>
+									</label>
+								</div>
+							</th>
+
+							<th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="font-semibold text-left">Usuario</div>
+							</th>
+							<th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="font-semibold text-left">Rol</div>
+							</th>
+							<th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="font-semibold text-left">Departamento</div>
+							</th>
+							<th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="font-semibold text-left">Teléfono</div>
+							</th>
+							<th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="font-semibold text-left">Último acceso</div>
+							</th>
+							<th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="font-semibold text-left">Estado</div>
+							</th>
+							<th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<span class="sr-only">Menú</span>
+							</th>
+						</tr>
+					</thead>
+					<!-- Cuerpo de tabla -->
+					<tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700/60">
+						<!-- Fila -->
+						<tr *ngFor="let usuario of usuariosPaginados; trackBy: trackByUsuarioId">
+							<td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap w-px" *appRoleIdBased="[1, 2]">
+								<div class="flex items-center">
+									<label class="inline-flex">
+										<span class="sr-only">Seleccionar</span>
+										<input
+											class="table-item form-checkbox"
+											type="checkbox"
+											[checked]="estaSeleccionado(usuario.id)"
+											(change)="seleccionarUsuario(usuario.id)"
+											[disabled]="!puedeEliminarUsuario(usuario)"
+										/>
+									</label>
+								</div>
+							</td>
+
+							<td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="flex items-center">
+									<div class="w-10 h-10 shrink-0 mr-2 sm:mr-3">
+										<img
+											class="rounded-full"
+											[src]="usuario.imagen"
+											width="40"
+											height="40"
+											[alt]="'Usuario ' + usuario.id"
+											(error)="onImageError($event, usuario)"
+											(load)="onImageLoad($event, usuario)"
+										/>
+									</div>
+									<div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">{{
+											usuario.nombre
+										}}</div>
+										<div class="text-gray-500 dark:text-gray-400 text-xs">{{
+											usuario.email
+										}}</div>
+									</div>
+								</div>
+							</td>
+							<td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="text-left">
+									<div
+										class="inline-flex font-medium rounded-full text-center px-2.5 py-0.5"
+										[class]="getRolClasses(getRolDisplay(usuario))"
+									>
+										{{ getRolDisplay(usuario) }}
+									</div>
+								</div>
+							</td>
+							<td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="text-left">{{ usuario.departamento }}</div>
+							</td>
+							<td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="text-left">{{ usuario.telefono }}</div>
+							</td>
+							<td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="text-left font-medium text-sky-600">{{
+									usuario.ultimoAcceso
+								}}</div>
+							</td>
+							<td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap">
+								<div class="text-left">
+									<div
+										class="inline-flex font-medium rounded-full text-center px-2.5 py-0.5"
+										[class]="getEstadoClasses(usuario.estado)"
+									>
+										{{ usuario.estado }}
+									</div>
+								</div>
+							</td>
+							<td class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap w-px" *appRoleIdBased="[1, 2]">
+								<div class="relative">
+									<button
+										class="cursor-pointer text-gray-400 hover:text-gray-500 dark:text-gray-500 dark:hover:text-gray-400 rounded-full p-1"
+										[appBaseOverlayTrigger]="menuOverlay"
+									>
+										<span class="sr-only">Menú</span>
+										<app-icon
+											icon="fa-solid fa-ellipsis"
+											size="lg"
+											color="text-gray-400 hover:text-gray-500 dark:text-gray-500 dark:hover:text-gray-400"
+										></app-icon>
+									</button>
+
+									<app-base-overlay
+										#menuOverlay
+										[positions]="[
+											{
+												originX: 'start',
+												originY: 'bottom',
+												overlayX: 'start',
+												overlayY: 'top'
+											},
+											{
+												originX: 'start',
+												originY: 'top',
+												overlayX: 'start',
+												overlayY: 'bottom'
+											},
+											{
+												originX: 'end',
+												originY: 'bottom',
+												overlayX: 'end',
+												overlayY: 'top'
+											},
+											{
+												originX: 'end',
+												originY: 'top',
+												overlayX: 'end',
+												overlayY: 'bottom'
+											}
+										]"
+									>
+										<div
+											class="z-10 min-w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden"
+										>
+											<ul>
+												<li>
+													<a
+														[routerLink]="['/users', usuario.id, 'details']"
+														class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group w-full text-left"
+													>
+														<div class="flex items-center gap-2">
+															<app-icon
+																icon="fa-regular fa-eye"
+																size="sm"
+																color="text-gray-500/80 dark:text-gray-400/80"
+															></app-icon>
+															<span>Ver detalles</span>
+														</div>
+													</a>
+												</li>
+												<li *appRoleIdBased="[1, 2]" [style.display]="puedeEditarUsuario(usuario) ? 'block' : 'none'">
+													<a
+														[routerLink]="['/users', usuario.id, 'edit']"
+														class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group w-full text-left"
+													>
+														<div class="flex items-center gap-2">
+															<app-icon
+																icon="fa-regular fa-edit"
+																size="sm"
+																color="text-gray-500/80 dark:text-gray-400/80"
+															></app-icon>
+															<span>Editar</span>
+														</div>
+													</a>
+												</li>
+												<li
+													class="border-t border-gray-100 dark:border-gray-700/60 my-1"
+													*appRoleIdBased="[1, 2]"
+													[style.display]="puedeEliminarUsuario(usuario) ? 'block' : 'none'"
+												>
+													<button
+														class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer group w-full text-left text-red-600 dark:text-red-400"
+														(click)="eliminarUsuario(usuario)"
+													>
+														<div class="flex items-center gap-2">
+															<app-icon
+																icon="fa-regular fa-trash-can"
+																size="sm"
+																color="text-red-500/80 dark:text-red-400/80"
+															></app-icon>
+															<span>Eliminar</span>
+														</div>
+													</button>
+												</li>
+
+											</ul>
+										</div>
+									</app-base-overlay>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Estado vacío -->
+		<div
+			*ngIf="usuariosPaginados.length === 0 && !loading && !error"
+			class="px-4 sm:px-6 lg:px-8 py-8 mx-auto flex w-full h-full items-center justify-center"
+		>
+			<div class="max-w-2xl m-auto">
+				<div class="text-center px-4">
+					<div
+						class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-t from-gray-200 to-gray-100 dark:from-gray-700 dark:to-gray-800 mb-4"
+					>
+						<app-icon
+							icon="fa-regular fa-search"
+							size="xl"
+							color="text-gray-500 dark:text-gray-400"
+						></app-icon>
+					</div>
+					<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-2"
+						>No se encontraron usuarios</h2
+					>
+					<div class="mb-6 text-gray-600 dark:text-gray-400">
+						No hay usuarios que coincidan con los filtros aplicados. Intenta ajustar los
+						criterios de búsqueda o agregar un nuevo usuario del sistema.
+					</div>
+					<a
+						*appRoleIdBased="[1, 2]"
+						routerLink="/users/create"
+						class="btn bg-gray-900 text-gray-100 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 dark:hover:bg-white"
+					>
+						Agregar Usuario
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>

@@ -1,0 +1,1072 @@
+<div class="px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[96rem] mx-auto">
+	<div class="my-8">
+		<h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold"> Usuarios </h1>
+	</div>
+
+	<div>
+		<!-- Components -->
+		<div class="space-y-8 mt-8">
+			<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6"> Avatares </h2>
+			<div class="flex flex-wrap items-center -m-1.5">
+				<div class="m-1.5">
+					<app-avatar [size]="'xs'"></app-avatar>
+				</div>
+				<div class="m-1.5">
+					<app-avatar [size]="'sm'"></app-avatar>
+				</div>
+				<div class="m-1.5">
+					<app-avatar [size]="'md'"></app-avatar>
+				</div>
+				<div class="m-1.5">
+					<app-avatar [size]="'lg'"></app-avatar>
+				</div>
+				<div class="m-1.5">
+					<app-avatar [size]="'xl'"></app-avatar>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div>
+		<!-- Components -->
+		<div class="space-y-8 mt-8">
+			<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6">
+				Grupos de Avatares
+			</h2>
+			<div class="flex flex-wrap items-center -m-1.5">
+				<div class="m-1.5">
+					<app-avatar-group
+						[size]="'xs'"
+						[avatars]="[null, null, null, null, null]"
+					>
+					</app-avatar-group>
+				</div>
+				<div class="m-1.5">
+					<app-avatar-group
+						[size]="'sm'"
+						[avatars]="[null, null, null, null, null]"
+					>
+					</app-avatar-group>
+				</div>
+				<div class="m-1.5">
+					<app-avatar-group
+						[size]="'md'"
+						[avatars]="[null, null, null, null, null]"
+					>
+					</app-avatar-group>
+				</div>
+				<div class="m-1.5">
+					<app-avatar-group
+						[size]="'lg'"
+						[avatars]="[null, null, null, null, null]"
+					>
+					</app-avatar-group>
+				</div>
+				<div class="m-1.5">
+					<app-avatar-group
+						[size]="'xl'"
+						[avatars]="[null, null, null, null, null]"
+					>
+					</app-avatar-group>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div>
+		<!-- Components -->
+		<div class="space-y-8 mt-8">
+			<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6"> Usuarios </h2>
+			<div class="flex flex-wrap items-center -m-1.5">
+				<div class="m-1.5">
+					<div
+						class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 p-2 rounded-lg shadow-lg"
+					>
+						<app-user-info
+							[name]="'Nombre Apellido'"
+							[email]="'correo@dominio.com'"
+							[size]="'xs'"
+						></app-user-info>
+					</div>
+				</div>
+				<div class="m-1.5">
+					<div
+						class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 p-2 rounded-lg shadow-lg"
+					>
+						<app-user-info
+							[name]="'Nombre Apellido'"
+							[email]="'correo@dominio.com'"
+							[size]="'sm'"
+						></app-user-info>
+					</div>
+				</div>
+				<div class="m-1.5">
+					<div
+						class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 p-2 rounded-lg shadow-lg"
+					>
+						<app-user-info
+							[name]="'Nombre Apellido'"
+							[email]="'correo@dominio.com'"
+							[size]="'md'"
+						></app-user-info>
+					</div>
+				</div>
+				<div class="m-1.5">
+					<div
+						class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 p-2 rounded-lg shadow-lg"
+					>
+						<app-user-info
+							[name]="'Nombre Apellido'"
+							[email]="'correo@dominio.com'"
+							[size]="'lg'"
+						></app-user-info>
+					</div>
+				</div>
+				<div class="m-1.5">
+					<div
+						class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 p-2 rounded-lg shadow-lg"
+					>
+						<app-user-info
+							[name]="'Nombre Apellido'"
+							[email]="'correo@dominio.com'"
+							[size]="'xl'"
+						></app-user-info>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Popups -->
+	<div class="my-8">
+		<h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold"> Popups </h1>
+	</div>
+
+	<div>
+		<!-- Components -->
+		<div class="space-y-8 mt-8">
+			<!-- Appearances -->
+			<div>
+				<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6">
+					Opciones y Filtros
+				</h2>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<div
+							class="z-10 min-w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+						>
+							<div
+								class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase pt-1.5 pb-2 px-3"
+							>
+								Opciones
+							</div>
+							<ul>
+								<li>
+									<a
+										class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+									>
+										<app-icon
+											[icon]="'fa-regular fa-square-check'"
+											[size]="'sm'"
+											[color]="'text-gray-500/80 dark:text-gray-400/80'"
+										></app-icon>
+										<span>Marcar todas como leídas</span>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+									>
+										<app-icon
+											[icon]="'fa-regular fa-box-archive'"
+											[size]="'sm'"
+											[color]="'text-gray-500/80 dark:text-gray-400/80'"
+										></app-icon>
+										<span>Archivar todas</span>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+									>
+										<app-icon
+											[icon]="'fa-regular fa-check-to-slot'"
+											[size]="'sm'"
+											[color]="'text-gray-500/80 dark:text-gray-400/80'"
+										></app-icon>
+										<span>Archivar todas como leídas</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="m-1.5">
+						<div
+							class="z-10 min-w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+						>
+							<ul>
+								<li>
+									<a
+										class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+									>
+										<app-icon
+											[icon]="'fa-regular fa-square-check'"
+											[size]="'sm'"
+											[color]="'text-gray-500/80 dark:text-gray-400/80'"
+										></app-icon>
+										<span>Marcar todas como leídas</span>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+									>
+										<app-icon
+											[icon]="'fa-regular fa-box-archive'"
+											[size]="'sm'"
+											[color]="'text-gray-500/80 dark:text-gray-400/80'"
+										></app-icon>
+										<span>Archivar todas</span>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+									>
+										<app-icon
+											[icon]="'fa-regular fa-check-to-slot'"
+											[size]="'sm'"
+											[color]="'text-gray-500/80 dark:text-gray-400/80'"
+										></app-icon>
+										<span>Archivar todas como leídas</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="m-1.5">
+						<div
+							class="z-10 min-w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+						>
+							<div
+								class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase pt-1.5 pb-2 px-3"
+							>
+								Filtros
+							</div>
+							<ul>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<app-icon
+												[icon]="'fa-regular fa-inbox'"
+												[size]="'sm'"
+												[color]="'text-gray-500/80 dark:text-gray-400/80'"
+											></app-icon>
+
+											<span>Leídas y no leídas</span>
+										</div>
+										<div>
+											<app-icon
+												[icon]="'fa-regular fa-check'"
+												[size]="'sm'"
+												[color]="
+													'text-gray-500/80 dark:text-gray-400/80 opacity-0 group-hover:opacity-50'
+												"
+												[ngClass]="{
+													'!opacity-100': true
+												}"
+											></app-icon>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<app-icon
+												[icon]="'fa-regular fa-envelope-dot'"
+												[size]="'sm'"
+												[color]="'text-gray-500/80 dark:text-gray-400/80'"
+											></app-icon>
+
+											<span>No leídas</span>
+										</div>
+										<div>
+											<app-icon
+												[icon]="'fa-regular fa-check'"
+												[size]="'sm'"
+												[color]="
+													'text-gray-500/80 dark:text-gray-400/80 opacity-0 group-hover:opacity-50'
+												"
+												[ngClass]="{
+													'!opacity-100': false
+												}"
+											></app-icon>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<app-icon
+												[icon]="'fa-regular fa-box-archive'"
+												[size]="'sm'"
+												[color]="'text-gray-500/80 dark:text-gray-400/80'"
+											></app-icon>
+
+											<span>Archivadas</span>
+										</div>
+										<div>
+											<app-icon
+												[icon]="'fa-regular fa-check'"
+												[size]="'sm'"
+												[color]="
+													'text-gray-500/80 dark:text-gray-400/80 opacity-0 group-hover:opacity-50'
+												"
+												[ngClass]="{
+													'!opacity-100': false
+												}"
+											></app-icon>
+										</div>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="m-1.5">
+						<div
+							class="z-10 min-w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+						>
+							<ul>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<app-icon
+												[icon]="'fa-regular fa-inbox'"
+												[size]="'sm'"
+												[color]="'text-gray-500/80 dark:text-gray-400/80'"
+											></app-icon>
+
+											<span>Leídas y no leídas</span>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<app-icon
+												[icon]="'fa-regular fa-envelope-dot'"
+												[size]="'sm'"
+												[color]="'text-gray-500/80 dark:text-gray-400/80'"
+											></app-icon>
+
+											<span>No leídas</span>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<app-icon
+												[icon]="'fa-regular fa-box-archive'"
+												[size]="'sm'"
+												[color]="'text-gray-500/80 dark:text-gray-400/80'"
+											></app-icon>
+
+											<span>Archivadas</span>
+										</div>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="m-1.5">
+						<div
+							class="z-10 min-w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+						>
+							<ul>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<span>Opcion 1</span>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<span>Opcion 2</span>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+									>
+										<div class="flex items-center gap-2">
+											<span>Opcion 3</span>
+										</div>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Buttons -->
+	<div class="my-8">
+		<h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold"> Botones </h1>
+	</div>
+
+	<div>
+		<!-- Components -->
+		<div class="space-y-8 mt-8">
+			<!-- Appearances -->
+			<div>
+				<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6">
+					Apariencias
+				</h2>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button>Primary</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [appearance]="'secondary'">Secondary</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [appearance]="'tertiary'">Tertiary</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [appearance]="'danger'">Danger</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [appearance]="'danger-outline'">Danger</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [appearance]="'success'">Success</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [appearance]="'success-outline'">Success</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [appearance]="'flat-outline'">Flat</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [appearance]="'flat'">Flat</app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button [rounded]="true">Primary</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[rounded]="true"
+							[appearance]="'secondary'"
+							>Secondary</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[rounded]="true"
+							[appearance]="'tertiary'"
+							>Tertiary</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[rounded]="true"
+							[appearance]="'danger'"
+							>Danger</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[rounded]="true"
+							[appearance]="'danger-outline'"
+							>Danger</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[rounded]="true"
+							[appearance]="'success'"
+							>Success</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[rounded]="true"
+							[appearance]="'success-outline'"
+							>Success</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[rounded]="true"
+							[appearance]="'flat-outline'"
+							>Flat</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[rounded]="true"
+							[appearance]="'flat'"
+							>Flat</app-base-button
+						>
+					</div>
+				</div>
+			</div>
+
+			<!-- States -->
+			<div>
+				<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6"> Estados </h2>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button [disabled]="true"> Disabled</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[disabled]="true"
+							[icon]="'fa-regular fa-spinner-third animate-spin'"
+							[iconPosition]="'right'"
+						>
+							Loading</app-base-button
+						>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[disabled]="true"
+							[rounded]="true"
+						>
+							Disabled</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[disabled]="true"
+							[icon]="'fa-regular fa-spinner-third animate-spin'"
+							[iconPosition]="'right'"
+							[rounded]="true"
+						>
+							Loading</app-base-button
+						>
+					</div>
+				</div>
+			</div>
+
+			<!-- Sizes -->
+			<div>
+				<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6"> Tamaños </h2>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button [size]="'xs'">Button</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [size]="'sm'">Button</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [size]="'md'">Button</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button [size]="'lg'">Button</app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[size]="'xs'"
+							[rounded]="true"
+							>Button</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[size]="'sm'"
+							[rounded]="true"
+							>Button</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[size]="'md'"
+							[rounded]="true"
+							>Button</app-base-button
+						>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[size]="'lg'"
+							[rounded]="true"
+							>Button</app-base-button
+						>
+					</div>
+				</div>
+			</div>
+
+			<!-- Buttons with an Icon -->
+			<div>
+				<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6">
+					Botones con Icono (Izquierda y Derecha)
+				</h2>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button [icon]="'fa-regular fa-plus'"> Add Event </app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'secondary'"
+							[icon]="'fa-regular fa-pen-to-square'"
+						>
+							Edit Content
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'danger-outline'"
+							[icon]="'fa-regular fa-trash'"
+						>
+							Delete
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-arrow-right'"
+							[iconPosition]="'right'"
+						>
+							Next Step
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'secondary'"
+							[icon]="'fa-regular fa-download'"
+							[iconPosition]="'right'"
+						>
+							Download
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'success'"
+							[icon]="'fa-regular fa-check text-white dark:text-white'"
+							[iconPosition]="'right'"
+						>
+							Complete
+						</app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button [icon]="'fa-regular fa-plus'"> Add Event </app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'secondary'"
+							[icon]="'fa-regular fa-pen-to-square'"
+							[rounded]="true"
+						>
+							Edit Content
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'danger-outline'"
+							[icon]="'fa-regular fa-trash'"
+							[rounded]="true"
+						>
+							Delete
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-arrow-right'"
+							[iconPosition]="'right'"
+							[rounded]="true"
+						>
+							Next Step
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'secondary'"
+							[icon]="'fa-regular fa-download'"
+							[iconPosition]="'right'"
+							[rounded]="true"
+						>
+							Download
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'success'"
+							[icon]="'fa-regular fa-check text-white dark:text-white'"
+							[iconPosition]="'right'"
+							[rounded]="true"
+						>
+							Complete
+						</app-base-button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Icon Buttons with Sizes -->
+			<div>
+				<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6">
+					Botones con Icono y Tamaños
+				</h2>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'xs'"
+						>
+							Add Event
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'secondary'"
+							[icon]="'fa-regular fa-pen-to-square'"
+							[size]="'sm'"
+						>
+							Edit Content
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'danger-outline'"
+							[icon]="'fa-regular fa-trash'"
+							[size]="'md'"
+						>
+							Delete
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-arrow-right'"
+							[iconPosition]="'right'"
+							[size]="'lg'"
+						>
+							Next Step
+						</app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'xs'"
+							[rounded]="true"
+						>
+							Add Event
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'secondary'"
+							[icon]="'fa-regular fa-pen-to-square'"
+							[size]="'sm'"
+							[rounded]="true"
+						>
+							Edit Content
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[appearance]="'danger-outline'"
+							[icon]="'fa-regular fa-trash'"
+							[size]="'md'"
+							[rounded]="true"
+						>
+							Delete
+						</app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-arrow-right'"
+							[iconPosition]="'right'"
+							[size]="'lg'"
+							[rounded]="true"
+						>
+							Next Step
+						</app-base-button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Icon Buttons -->
+			<div>
+				<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6">
+					Botones de Icono
+				</h2>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'xs'"
+							[iconOnly]="true"
+							[appearance]="'secondary'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'sm'"
+							[iconOnly]="true"
+							[appearance]="'secondary'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'md'"
+							[iconOnly]="true"
+							[appearance]="'secondary'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'lg'"
+							[iconOnly]="true"
+							[appearance]="'secondary'"
+						></app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'xs'"
+							[iconOnly]="true"
+							[appearance]="'flat'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'sm'"
+							[iconOnly]="true"
+							[appearance]="'flat'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'md'"
+							[iconOnly]="true"
+							[appearance]="'flat'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'lg'"
+							[iconOnly]="true"
+							[appearance]="'flat'"
+						></app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'xs'"
+							[iconOnly]="true"
+							[appearance]="'flat-outline'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'sm'"
+							[iconOnly]="true"
+							[appearance]="'flat-outline'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'md'"
+							[iconOnly]="true"
+							[appearance]="'flat-outline'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'lg'"
+							[iconOnly]="true"
+							[appearance]="'flat-outline'"
+						></app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'xs'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'secondary'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'sm'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'secondary'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'md'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'secondary'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'lg'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'secondary'"
+						></app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'xs'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'flat'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'sm'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'flat'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'md'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'flat'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'lg'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'flat'"
+						></app-base-button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'xs'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'flat-outline'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'sm'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'flat-outline'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'md'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'flat-outline'"
+						></app-base-button>
+					</div>
+					<div class="m-1.5">
+						<app-base-button
+							[icon]="'fa-regular fa-plus'"
+							[size]="'lg'"
+							[iconOnly]="true"
+							[rounded]="true"
+							[appearance]="'flat-outline'"
+						></app-base-button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Button Groups -->
+			<div>
+				<h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-6">
+					Button Groups
+				</h2>
+				<div class="flex flex-wrap items-center -m-1.5">
+					<div class="m-1.5">
+						<!-- Start -->
+						<div class="flex flex-wrap -space-x-px">
+							<button
+								class="btn bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 text-violet-500 rounded-none first:rounded-l-lg last:rounded-r-lg"
+							>
+								Weekly
+							</button>
+							<button
+								class="btn bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-600 dark:text-gray-300 rounded-none first:rounded-l-lg last:rounded-r-lg"
+							>
+								Monthly
+							</button>
+							<button
+								class="btn bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-600 dark:text-gray-300 rounded-none first:rounded-l-lg last:rounded-r-lg"
+							>
+								Yearly
+							</button>
+						</div>
+						<!-- End -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

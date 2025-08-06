@@ -1,0 +1,375 @@
+<div class="flex flex-col h-full px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[96rem] mx-auto">
+  <!-- Page header -->
+  <div class="mb-8">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold">
+        Detalles del Usuario
+      </h1>
+      <a
+        routerLink="/users"
+        class="btn bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600"
+      >
+        <app-icon icon="fa-solid fa-arrow-left" size="sm"></app-icon>
+        <span class="ml-2">Volver</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="flex w-full h-full items-center justify-center">
+    <div class="max-w-2xl m-auto">
+      <div class="text-center px-4">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-t from-gray-200 to-gray-100 dark:from-gray-700 dark:to-gray-800 mb-4">
+          <app-icon
+            icon="fa-solid fa-spinner"
+            size="xl"
+            color="text-gray-500 dark:text-gray-400"
+            class="animate-spin"
+          ></app-icon>
+        </div>
+        <h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-2">Cargando detalles...</h2>
+        <div class="mb-6 text-gray-600 dark:text-gray-400">
+          Por favor espera mientras se cargan los datos del usuario.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="flex w-full h-full items-center justify-center">
+    <div class="max-w-2xl m-auto">
+      <div class="text-center px-4">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-t from-red-200 to-red-100 dark:from-red-700 dark:to-red-800 mb-4">
+          <app-icon
+            icon="fa-solid fa-exclamation-triangle"
+            size="xl"
+            color="text-red-500 dark:text-red-400"
+          ></app-icon>
+        </div>
+        <h2 class="text-2xl text-gray-800 dark:text-gray-100 font-bold mb-2">Error al cargar detalles</h2>
+        <div class="mb-6 text-gray-600 dark:text-gray-400">
+          {{ error }}
+        </div>
+                 <app-base-button
+           (click)="loadUserDetails()"
+         >
+           Reintentar
+         </app-base-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Details -->
+  <div *ngIf="user && !loading && !error" class="space-y-8">
+
+    <!-- Header Section -->
+    <div class="bg-white dark:bg-gray-800 shadow-xs rounded-xl p-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+        <!-- Avatar -->
+        <div class="flex-shrink-0">
+          <img
+            class="w-24 h-24 rounded-full"
+            src="assets/img/placeholders/profile-placeholder.png"
+            [alt]="'Usuario ' + user.id"
+            (error)="onImageError($event)"
+          />
+        </div>
+
+        <!-- User Info -->
+        <div class="flex-1 min-w-0">
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">
+            {{ user.nombres }} {{ user.apellidos }}
+          </h2>
+          <p class="text-gray-600 dark:text-gray-400 mb-3">{{ user.email }}</p>
+
+          <div class="flex flex-wrap gap-2">
+            <span
+              class="inline-flex font-medium rounded-full text-center px-3 py-1 text-sm"
+              [class]="getRolClasses(user.rol_nombre)"
+            >
+              {{ user.rol_nombre }}
+            </span>
+            <span
+              class="inline-flex font-medium rounded-full text-center px-3 py-1 text-sm"
+              [class]="getEstadoClasses(user.estado)"
+            >
+              {{ user.estado }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+         <!-- Information Sections -->
+     <div class="grid gap-8 lg:grid-cols-2">
+
+               <!-- Personal Information -->
+        <div class="flex flex-col bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+          <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+            <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+              Información Personal
+            </h2>
+          </header>
+          <div class="grow pt-3 pb-5 px-5">
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Nombres</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.nombres }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Apellidos</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.apellidos }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Email</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.email }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Teléfono</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.telefono || 'No especificado' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Fecha de Nacimiento</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ formatearFecha(user.fecha_nacimiento) }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Departamento</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ obtenerDepartamento(user.rol_nombre) }}</p>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Dirección</label>
+                <p class="text-gray-800 dark:text-gray-100">{{ user.direccion || 'No especificada' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Information -->
+        <div class="flex flex-col bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+          <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+            <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+              Información de Documento
+            </h2>
+          </header>
+          <div class="grow pt-3 pb-5 px-5">
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Tipo de Documento</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.documento_tipo || 'No especificado' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Número de Documento</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.documento_numero || 'No especificado' }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Information -->
+        <div class="flex flex-col bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+          <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+            <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+              Información del Sistema
+            </h2>
+          </header>
+          <div class="grow pt-3 pb-5 px-5">
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">ID de Usuario</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.id }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Fecha de Creación</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ formatearFecha(user.fecha_creacion) }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Último Acceso</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ formatearFecha(user.ultimo_acceso) }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Estado</label>
+                  <span
+                    class="inline-flex font-medium rounded-full text-center px-2.5 py-0.5 text-sm"
+                    [class]="getEstadoClasses(user.estado)"
+                  >
+                    {{ user.estado }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Information (Abogado) -->
+        <div *ngIf="isAbogado()" class="flex flex-col bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+          <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+            <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+              Información Profesional - Abogado
+            </h2>
+          </header>
+          <div class="grow pt-3 pb-5 px-5">
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Número INPRE</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.inpre_numero || 'No especificado' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Materia</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.materia || 'No especificada' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Universidad</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.universidad || 'No especificada' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Años de Experiencia</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.anios_experiencia || 'No especificados' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Colegiado</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.colegiado ? 'Sí' : 'No' }}</p>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Descripción Profesional</label>
+                <p class="text-gray-800 dark:text-gray-100">{{ user.descripcion || 'No especificada' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Information (Cliente) -->
+        <div *ngIf="isCliente()" class="flex flex-col bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+          <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+            <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+              Información Personal - Cliente
+            </h2>
+          </header>
+          <div class="grow pt-3 pb-5 px-5">
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Profesión</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.profesion || 'No especificada' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Estado Civil</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.estado_civil || 'No especificado' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Empresa</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.empresa || 'No especificada' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Fuente de Contacto</label>
+                  <p class="text-gray-800 dark:text-gray-100">{{ user.fuente_contacto || 'No especificada' }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+              <!-- Expedientes del Cliente -->
+        <div *ngIf="isCliente()" class="flex flex-col bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+         <header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+           <h2 class="font-semibold text-gray-800 dark:text-gray-100">
+             Expedientes Recientes
+           </h2>
+         </header>
+         <div class="grow pt-3 pb-5 px-5">
+           <div class="flex flex-col h-full">
+             <div class="grow">
+               <!-- Loading State -->
+               <div *ngIf="loadingExpedientes" class="flex justify-center py-8">
+                 <div class="text-center">
+                   <app-icon
+                     icon="fa-solid fa-spinner"
+                     size="xl"
+                     color="text-gray-500 dark:text-gray-400"
+                     class="animate-spin mb-2"
+                   ></app-icon>
+                   <p class="text-sm text-gray-600 dark:text-gray-400">Cargando expedientes...</p>
+                 </div>
+               </div>
+
+               <!-- Expedientes List -->
+               <div *ngIf="!loadingExpedientes && expedientesCliente.length > 0" class="space-y-3 mb-4">
+                 <div *ngFor="let expediente of expedientesCliente"
+                      class="bg-gray-50 dark:bg-gray-700/50 shadow-xs rounded-xl px-4 py-3">
+                   <div class="xs:flex justify-between items-center space-y-3 md:space-y-0">
+                     <!-- Left side -->
+                     <div class="flex items-start space-x-3 m-0">
+                       <div class="w-10 h-10 shrink-0 mt-1">
+                         <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                           <app-icon
+                             icon="fa-solid fa-folder"
+                             size="sm"
+                             color="text-white"
+                           ></app-icon>
+                         </div>
+                       </div>
+                       <div>
+                         <a
+                           class="inline-flex font-semibold text-gray-800 dark:text-gray-100 hover:text-blue-500"
+                           [routerLink]="['/dossiers', expediente.id, 'details']"
+                         >
+                           {{ expediente.titulo }}
+                         </a>
+                         <div class="text-sm text-gray-500 dark:text-gray-400">
+                           {{ expediente.tipo_asesoria_nombre }}
+                         </div>
+                         <div class="text-xs text-blue-500 font-medium">
+                           {{ formatearFechaExpediente(expediente.fecha_creacion) }}
+                         </div>
+                       </div>
+                     </div>
+                     <!-- Right side -->
+                     <div class="flex items-center justify-between space-x-3">
+                       <div
+                         class="ml-12 xs:ml-0 text-xs inline-flex font-medium rounded-full text-center px-2.5 py-1"
+                         [ngStyle]="getEstadoBadgeStyle(expediente.estado_color)"
+                       >
+                         {{ expediente.estado_nombre }}
+                       </div>
+                     </div>
+                   </div>
+                 </div>
+               </div>
+
+               <!-- Empty State -->
+               <div *ngIf="!loadingExpedientes && expedientesCliente.length === 0" class="text-center py-8">
+                 <app-icon
+                   icon="fa-regular fa-folder-open"
+                   size="xl"
+                   color="text-gray-400 dark:text-gray-500"
+                   class="mb-2"
+                 ></app-icon>
+                 <p class="text-sm text-gray-600 dark:text-gray-400">No hay expedientes registrados</p>
+               </div>
+             </div>
+             <!-- Card footer -->
+             <div class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60">
+               <a
+                 class="text-sm font-medium text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
+                 (click)="navegarAExpedientesCliente()"
+               >
+                 Ver Todos los Expedientes -&gt;
+               </a>
+             </div>
+           </div>
+         </div>
+       </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,9 @@
+<div class="flex -space-x-3 -ml-0.5">
+	@for (avatar of avatars.slice(0, maxDisplay); track $index) {
+	<app-avatar
+		[src]="avatar || ''"
+		[size]="size"
+		class="border-2 border-white dark:border-gray-900 box-content rounded-full"
+	></app-avatar>
+	}
+</div>

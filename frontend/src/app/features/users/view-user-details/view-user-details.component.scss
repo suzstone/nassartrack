@@ -1,0 +1,48 @@
+// Estilos específicos para el componente de detalles del usuario
+// Los estilos principales están en el template usando Tailwind CSS
+
+:host {
+  display: contents;
+  width: 100%;
+}
+
+// Animaciones para el loading
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+// Mejoras para la responsividad
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Estilos para los badges de estado y rol
+.inline-flex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Mejoras para la accesibilidad
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

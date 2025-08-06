@@ -1,0 +1,1971 @@
+<div class="px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[96rem] mx-auto">
+	<!-- Page header -->
+	<div class="sm:flex sm:justify-between sm:items-center mb-8">
+		<!-- Left: Title -->
+		<div class="mb-4 sm:mb-0">
+			<h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold">Analytics</h1>
+		</div>
+	</div>
+
+	<!-- Cards -->
+	<div class="grid grid-cols-12 gap-6">
+		<div class="flex flex-col col-span-full bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<div class="px-5 py-6">
+				<div class="md:flex md:justify-between md:items-center">
+					<!-- Left side -->
+					<div class="flex items-center mb-4 md:mb-0">
+						<!-- Avatar -->
+						<div class="mr-4">
+							<img
+								class="inline-flex rounded-full"
+								src="./images/user-64-14.jpg"
+								width="64"
+								height="64"
+								alt="User"
+							/>
+						</div>
+						<!-- User info -->
+						<div>
+							<div class="mb-2">Hey <strong class="font-medium text-gray-800 dark:text-gray-100">Mary</strong> 👋, this is your current balance:</div>
+							<div class="text-3xl font-bold text-green-500">$47,347.09</div>
+						</div>
+					</div>
+					<!-- Right side -->
+					<ul class="shrink-0 flex flex-wrap justify-end md:justify-start -space-x-3 -ml-px">
+						<li>
+							<a
+								class="block"
+								href="#0"
+							>
+								<img
+									class="w-9 h-9 rounded-full"
+									src="./images/company-icon-06.svg"
+									width="36"
+									height="36"
+									alt="Account 01"
+								/>
+							</a>
+						</li>
+						<li>
+							<a
+								class="block"
+								href="#0"
+							>
+								<img
+									class="w-9 h-9 rounded-full"
+									src="./images/company-icon-02.svg"
+									width="36"
+									height="36"
+									alt="Account 02"
+								/>
+							</a>
+						</li>
+						<li>
+							<a
+								class="block"
+								href="#0"
+							>
+								<img
+									class="w-9 h-9 rounded-full"
+									src="./images/company-icon-03.svg"
+									width="36"
+									height="36"
+									alt="Account 03"
+								/>
+							</a>
+						</li>
+						<li>
+							<button class="flex justify-center items-center w-9 h-9 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 hover:border-gray-300 dark:hover:border-gray-600 text-violet-500 shadow-xs transition">
+								<span class="sr-only">Add new account</span>
+								<!--  Icono aca -->
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- Line chart (Analytics) -->
+		<div class="flex flex-col col-span-full xl:col-span-8 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60 flex items-center">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Analytics</h2>
+			</header>
+			<div class="px-5 py-1">
+				<div class="flex flex-wrap max-sm:*:w-1/2">
+					<!-- Unique Visitors -->
+					<div class="flex items-center py-2">
+						<div class="mr-5">
+							<div class="flex items-center">
+								<div class="text-3xl font-bold text-gray-800 dark:text-gray-100 mr-2">24.7K</div>
+								<div class="text-sm font-medium text-green-600">+49%</div>
+							</div>
+							<div class="text-sm text-gray-500 dark:text-gray-400">Unique Visitors</div>
+						</div>
+						<div
+							class="hidden md:block w-px h-8 bg-gray-200 dark:bg-gray-700 mr-5"
+							aria-hidden="true"
+						></div>
+					</div>
+					<!-- Total Pageviews -->
+					<div class="flex items-center py-2">
+						<div class="mr-5">
+							<div class="flex items-center">
+								<div class="text-3xl font-bold text-gray-800 dark:text-gray-100 mr-2">56.9K</div>
+								<div class="text-sm font-medium text-green-600">+7%</div>
+							</div>
+							<div class="text-sm text-gray-500 dark:text-gray-400">Total Pageviews</div>
+						</div>
+						<div
+							class="hidden md:block w-px h-8 bg-gray-200 dark:bg-gray-700 mr-5"
+							aria-hidden="true"
+						></div>
+					</div>
+					<!-- Bounce Rate -->
+					<div class="flex items-center py-2">
+						<div class="mr-5">
+							<div class="flex items-center">
+								<div class="text-3xl font-bold text-gray-800 dark:text-gray-100 mr-2">54%</div>
+								<div class="text-sm font-medium text-red-500">-7%</div>
+							</div>
+							<div class="text-sm text-gray-500 dark:text-gray-400">Bounce Rate</div>
+						</div>
+						<div
+							class="hidden md:block w-px h-8 bg-gray-200 dark:bg-gray-700 mr-5"
+							aria-hidden="true"
+						></div>
+					</div>
+					<!-- Visit Duration-->
+					<div class="flex items-center">
+						<div>
+							<div class="flex items-center">
+								<div class="text-3xl font-bold text-gray-800 dark:text-gray-100 mr-2">2m 56s</div>
+								<div class="text-sm font-medium text-red-500">+7%</div>
+							</div>
+							<div class="text-sm text-gray-500 dark:text-gray-400">Visit Duration</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/analytics-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!--  Line chart (Active Users Right Now) -->
+		<div class="flex flex-col col-span-full xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Active Users Right Now</h2>
+			</header>
+			<!-- Card content -->
+			<div class="flex flex-col h-full">
+				<!-- Live visitors number -->
+				<div class="px-5 py-3">
+					<div class="flex items-center">
+						<!-- Red dot -->
+						<div
+							class="relative flex items-center justify-center w-3 h-3 mr-3"
+							aria-hidden="true"
+						>
+							<div class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-50"></div>
+							<div class="relative inline-flex rounded-full w-1.5 h-1.5 bg-red-500"></div>
+						</div>
+						<!-- Vistors number -->
+						<div>
+							<div class="text-3xl font-bold text-gray-800 dark:text-gray-100 mr-2">347</div>
+							<div class="text-sm text-gray-500 dark:text-gray-400">Live visitors</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Chart built with Chart.js 3 -->
+				<!-- Check out src/js/analytics-charts.js for config -->
+				<div>
+					<!-- Change the height attribute to adjust the chart height -->
+				</div>
+
+				<!-- Table -->
+				<div class="grow px-5 pt-3 pb-1">
+					<div class="overflow-x-auto">
+						<table class="table-auto w-full dark:text-gray-300">
+							<!-- Table header -->
+							<thead class="text-xs uppercase text-gray-400 dark:text-gray-500">
+								<tr>
+									<th class="py-2">
+										<div class="font-semibold text-left">Top pages</div>
+									</th>
+									<th class="py-2">
+										<div class="font-semibold text-right">Active users</div>
+									</th>
+								</tr>
+							</thead>
+							<!-- Table body -->
+							<tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700/60">
+								<!-- Row -->
+								<tr>
+									<td class="py-2">
+										<div class="text-left">preview.cruip.com/open-pro/</div>
+									</td>
+									<td class="py-2">
+										<div class="font-medium text-right text-gray-800">94</div>
+									</td>
+								</tr>
+								<!-- Row -->
+								<tr>
+									<td class="py-2">
+										<div class="text-left">preview.cruip.com/simple/</div>
+									</td>
+									<td class="py-2">
+										<div class="font-medium text-right text-gray-800">42</div>
+									</td>
+								</tr>
+								<!-- Row -->
+								<tr>
+									<td class="py-2">
+										<div class="text-left">cruip.com/unlimited/</div>
+									</td>
+									<td class="py-2">
+										<div class="font-medium text-right text-gray-800">12</div>
+									</td>
+								</tr>
+								<!-- Row -->
+								<tr>
+									<td class="py-2">
+										<div class="text-left">preview.cruip.com/twist/</div>
+									</td>
+									<td class="py-2">
+										<div class="font-medium text-right text-gray-800">4</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<!-- Card footer -->
+			</div>
+		</div>
+
+		<!-- Stacked bar chart (Acquisition Channels) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60 flex items-center">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Acquisition Channels</h2>
+			</header>
+			<div class="px-5 py-4">
+				<div
+					id="analytics-card-03-legend"
+					class="grow mb-1"
+				>
+					<ul class="flex flex-wrap gap-x-4">
+						<li>
+							<button style="display: inline-flex; align-items: center">
+								<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(93, 71, 222); pointer-events: none"></span
+								><span
+									class="text-gray-500 dark:text-gray-400"
+									style="font-size: 0.875rem; line-height: 1.5715"
+									>Direct</span
+								>
+							</button>
+						</li>
+						<li>
+							<button style="display: inline-flex; align-items: center">
+								<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(132, 112, 255); pointer-events: none"></span
+								><span
+									class="text-gray-500 dark:text-gray-400"
+									style="font-size: 0.875rem; line-height: 1.5715"
+									>Referral</span
+								>
+							</button>
+						</li>
+						<li>
+							<button style="display: inline-flex; align-items: center">
+								<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(183, 172, 255); pointer-events: none"></span
+								><span
+									class="text-gray-500 dark:text-gray-400"
+									style="font-size: 0.875rem; line-height: 1.5715"
+									>Organic Search</span
+								>
+							</button>
+						</li>
+						<li>
+							<button style="display: inline-flex; align-items: center">
+								<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(230, 225, 255); pointer-events: none"></span
+								><span
+									class="text-gray-500 dark:text-gray-400"
+									style="font-size: 0.875rem; line-height: 1.5715"
+									>Social</span
+								>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/analytics-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!-- Horizontal bar chart (Audience Overview) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Audience Overview</h2>
+			</header>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/analytics-charts.js for config -->
+			<div
+				id="analytics-card-04-legend"
+				class="px-5 py-4"
+			>
+				<ul class="flex flex-wrap gap-x-4">
+					<li>
+						<button style="display: inline-flex; align-items: center">
+							<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(132, 112, 255); pointer-events: none"></span
+							><span
+								class="text-gray-500 dark:text-gray-400"
+								style="font-size: 0.875rem; line-height: 1.5715"
+								>New Visitors</span
+							>
+						</button>
+					</li>
+					<li>
+						<button style="display: inline-flex; align-items: center">
+							<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(123, 200, 255); pointer-events: none"></span
+							><span
+								class="text-gray-500 dark:text-gray-400"
+								style="font-size: 0.875rem; line-height: 1.5715"
+								>Returning Visitors</span
+							>
+						</button>
+					</li>
+				</ul>
+			</div>
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!-- Report card (Top Channels) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Top Channels</h2>
+			</header>
+			<div class="grow p-3">
+				<div class="flex flex-col h-full">
+					<!-- Card content -->
+					<div class="grow">
+						<ul class="flex justify-between text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold px-2 space-x-2">
+							<li>Source</li>
+							<li>Visitors</li>
+						</ul>
+
+						<ul class="space-y-1 text-sm text-gray-800 dark:text-gray-100 mt-3 mb-4">
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 82%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>Google</div>
+									<div class="font-medium">4.7K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 70%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>Indiehackers.com</div>
+									<div class="font-medium">4.2K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 60%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>DuckDuckGo</div>
+									<div class="font-medium">3.4K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 44%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>Hacker News</div>
+									<div class="font-medium">3.1K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 40%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>Github.com</div>
+									<div class="font-medium">2.2K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 30%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>Madewithvuejs.com</div>
+									<div class="font-medium">1.7K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 22%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>Producthunt.com</div>
+									<div class="font-medium">924</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 12%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>Dev.to</div>
+									<div class="font-medium">696</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<!-- Card footer -->
+					<div class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60">
+						<a
+							class="text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+							href="#0"
+							>Channels Report -&gt;</a
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Report card (Top Pages) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Top Pages</h2>
+			</header>
+			<div class="grow p-3">
+				<div class="flex flex-col h-full">
+					<!-- Card content -->
+					<div class="grow">
+						<ul class="flex justify-between text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold px-2 space-x-2">
+							<li>Source</li>
+							<li>Pageviews</li>
+						</ul>
+
+						<ul class="space-y-1 text-sm text-gray-800 dark:text-gray-100 mt-3 mb-4">
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-green-50 dark:bg-green-400/20 rounded-r"
+									aria-hidden="true"
+									style="width: 82%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>cruip.com/</div>
+									<div class="font-medium">28K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-green-50 dark:bg-green-400/20 rounded-r"
+									aria-hidden="true"
+									style="width: 70%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>preview.cruip.com/open-pro/</div>
+									<div class="font-medium">12K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-green-50 dark:bg-green-400/20 rounded-r"
+									aria-hidden="true"
+									style="width: 60%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>preview.cruip.com/appy/</div>
+									<div class="font-medium">9.7K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-green-50 dark:bg-green-400/20 rounded-r"
+									aria-hidden="true"
+									style="width: 44%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>cruip.com/unlimited/</div>
+									<div class="font-medium">9.2K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-green-50 dark:bg-green-400/20 rounded-r"
+									aria-hidden="true"
+									style="width: 40%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>preview.cruip.com/simple/</div>
+									<div class="font-medium">7K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-green-50 dark:bg-green-400/20 rounded-r"
+									aria-hidden="true"
+									style="width: 30%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>cruip.com/about-us/</div>
+									<div class="font-medium">6.4K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-green-50 dark:bg-green-400/20 rounded-r"
+									aria-hidden="true"
+									style="width: 22%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>docs.cruip.com/</div>
+									<div class="font-medium">5.4K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-green-50 dark:bg-green-400/20 rounded-r"
+									aria-hidden="true"
+									style="width: 12%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>preview.cruip.com/twist/</div>
+									<div class="font-medium">2.2K</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<!-- Card footer -->
+					<div class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60">
+						<a
+							class="text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+							href="#0"
+							>Page Report -&gt;</a
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Report card (Top Countries) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Top Countries</h2>
+			</header>
+			<div class="grow p-3">
+				<div class="flex flex-col h-full">
+					<!-- Card content -->
+					<div class="grow">
+						<ul class="flex justify-between text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold px-2 space-x-2">
+							<li>Source</li>
+							<li>Sessions</li>
+						</ul>
+
+						<ul class="space-y-1 text-sm text-gray-800 dark:text-gray-100 mt-3 mb-4">
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 82%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>🇨🇮 Ireland</div>
+									<div class="font-medium">4.2K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 70%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>🇺🇸 United States</div>
+									<div class="font-medium">3.4K</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 60%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>🇩🇪 Germany</div>
+									<div class="font-medium">1.6k</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 44%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>🇮🇹 Italy</div>
+									<div class="font-medium">1.2k</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 40%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>🇬🇧 United Kingdom</div>
+									<div class="font-medium">912</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 30%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>🇫🇷 France</div>
+									<div class="font-medium">677</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 22%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>🇮🇳 India</div>
+									<div class="font-medium">449</div>
+								</div>
+							</li>
+							<!-- Item -->
+							<li class="relative px-2 py-1">
+								<div
+									class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+									aria-hidden="true"
+									style="width: 12%"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>🇸🇬 Singapore</div>
+									<div class="font-medium">269</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<!-- Card footer -->
+					<div class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60">
+						<a
+							class="text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+							href="#0"
+							>Countries Report -&gt;</a
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Doughnut chart (Sessions By Device) -->
+
+		<!-- Doughnut chart (Visit By Age Category) -->
+
+		<!-- Polar chart (Sessions By Gender) -->
+
+		<!-- Table (Top Products) -->
+		<div class="col-span-full bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Top Products</h2>
+			</header>
+			<div class="p-3">
+				<!-- Table -->
+				<div class="overflow-x-auto">
+					<table class="table-auto w-full dark:text-gray-300">
+						<!-- Table header -->
+						<thead class="text-xs uppercase text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-700/50 rounded-xs">
+							<tr>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Product</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Created by</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Category</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-center">Total impressions</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-center">Top country</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-center">CR</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Value</div>
+								</th>
+							</tr>
+						</thead>
+						<!-- Table body -->
+						<tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700/60">
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-violet-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Form Builder CP</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex shrink-0 -space-x-3 -ml-px">
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-01.jpg"
+												width="28"
+												height="28"
+												alt="User 01"
+											/>
+										</a>
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-02.jpg"
+												width="28"
+												height="28"
+												alt="User 02"
+											/>
+										</a>
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-03.jpg"
+												width="28"
+												height="28"
+												alt="User 03"
+											/>
+										</a>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>Subscription</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">20,929</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-lg text-center">🇺🇸</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">27.4%</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left font-medium text-green-600">$12,499.77</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-green-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Machine Learning A-Z</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex shrink-0 -space-x-3 -ml-px">
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-07.jpg"
+												width="28"
+												height="28"
+												alt="User 07"
+											/>
+										</a>
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-04.jpg"
+												width="28"
+												height="28"
+												alt="User 04"
+											/>
+										</a>
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-11.jpg"
+												width="28"
+												height="28"
+												alt="User 11"
+											/>
+										</a>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>Subscription</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">17,944</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-lg text-center">🇬🇧</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">22.6%</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left font-medium text-green-600">$4,227.09</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-violet-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">2024 Web Bootcamp</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex shrink-0 -space-x-3 -ml-px">
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-05.jpg"
+												width="28"
+												height="28"
+												alt="User 05"
+											/>
+										</a>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>Subscription</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">16,097</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-lg text-center">🇫🇷</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">22.4%</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left font-medium text-green-600">$2,499.77</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-sky-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Digital Marketing Course</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex shrink-0 -space-x-3 -ml-px">
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-06.jpg"
+												width="28"
+												height="28"
+												alt="User 06"
+											/>
+										</a>
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-11.jpg"
+												width="28"
+												height="28"
+												alt="User 11"
+											/>
+										</a>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>Subscription</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">12,996</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-lg text-center">🇮🇹</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">22.1%</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left font-medium text-green-600">$2,224.09</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-red-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Form Builder PRO</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex shrink-0 -space-x-3 -ml-px">
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-09.jpg"
+												width="28"
+												height="28"
+												alt="User 09"
+											/>
+										</a>
+										<a
+											class="block"
+											href="#0"
+										>
+											<img
+												class="rounded-full border-2 border-white dark:border-gray-800 box-content"
+												src="./images/user-28-01.jpg"
+												width="28"
+												height="28"
+												alt="User 01"
+											/>
+										</a>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>Subscription</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">7,097</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-lg text-center">🇩🇪</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-center">17.4%</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left font-medium text-green-600">$1,949.72</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<!-- Line chart (Portfolio Returns) -->
+		<div class="flex flex-col col-span-full xl:col-span-8 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60 flex items-center">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Portfolio Returns</h2>
+			</header>
+			<div class="px-5 py-3">
+				<div class="flex flex-wrap justify-between items-end gap-y-2 gap-x-4">
+					<div class="flex items-center">
+						<div class="text-3xl font-bold text-gray-800 dark:text-gray-100 mr-2">244.7%</div>
+						<div class="text-sm text-gray-500 dark:text-gray-400"><span class="font-medium text-gray-800 dark:text-gray-100">17.4%</span> AVG</div>
+					</div>
+					<div
+						id="fintech-card-01-legend"
+						class="grow mb-1"
+					>
+						<ul class="flex flex-wrap gap-x-4 sm:justify-end">
+							<li>
+								<button style="display: inline-flex; align-items: center">
+									<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(132, 112, 255); pointer-events: none"></span
+									><span
+										class="text-gray-500 dark:text-gray-400"
+										style="font-size: 0.875rem; line-height: 1.5715"
+										>Mosaic Portfolio</span
+									>
+								</button>
+							</li>
+							<li>
+								<button style="display: inline-flex; align-items: center">
+									<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(247, 205, 76); pointer-events: none"></span
+									><span
+										class="text-gray-500 dark:text-gray-400"
+										style="font-size: 0.875rem; line-height: 1.5715"
+										>Expected Return</span
+									>
+								</button>
+							</li>
+							<li>
+								<button style="display: inline-flex; align-items: center">
+									<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgba(107, 114, 128, 0.25); pointer-events: none"></span
+									><span
+										class="text-gray-500 dark:text-gray-400"
+										style="font-size: 0.875rem; line-height: 1.5715"
+										>Competitors</span
+									>
+								</button>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!-- Credit Card -->
+		<div class="flex flex-col col-span-full xl:col-span-4 bg-linear-[225deg,var(--color-gray-800),var(--color-gray-900)] shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-700/60 flex items-center">
+				<h2 class="font-semibold text-gray-200">Active Cards</h2>
+			</header>
+			<div class="h-full flex flex-col px-5 py-6">
+				<!-- CC container -->
+				<div class="relative w-full max-w-sm mx-auto bg-gray-700/50 p-2.5 rounded-2xl">
+					<!-- Credit Card -->
+					<div class="relative aspect-7/4 bg-linear-to-tr from-gray-900 to-gray-800 p-5 rounded-xl overflow-hidden">
+						<div class="relative h-full flex flex-col justify-between">
+							<!-- Logo on card -->
+							<!--  Icono aca -->
+							<!-- Card number -->
+							<div class="flex justify-between text-lg font-bold text-gray-200 tracking-widest drop-shadow-md">
+								<span>****</span>
+								<span>****</span>
+								<span>****</span>
+								<span>7328</span>
+							</div>
+							<!-- Card footer -->
+							<div class="relative flex justify-between items-center z-10 mb-0.5">
+								<!-- Card expiration -->
+								<div class="text-sm font-bold text-gray-200 tracking-widest drop-shadow-md space-x-3">
+									<span>EXP 12/24</span>
+									<span>CVC ***</span>
+								</div>
+							</div>
+							<!-- Mastercard logo -->
+							<!--  Icono aca -->
+						</div>
+					</div>
+					<!-- Options button -->
+					<div
+						class="absolute top-0 right-0 inline-flex"
+						x-data="{ open: false }"
+					>
+						<button
+							class="rounded-full bg-white dark:bg-gray-700 text-gray-400 hover:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300"
+							:class="open ? 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300': 'bg-white dark:bg-gray-700 text-gray-400 hover:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300'"
+							aria-haspopup="true"
+							@click.prevent="open = !open"
+							:aria-expanded="open"
+							aria-expanded="false"
+						>
+							<span class="sr-only">Menu</span>
+							<!--  Icono aca -->
+						</button>
+						<div
+							class="origin-top-right z-10 absolute top-full right-0 min-w-36 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+							@click.outside="open = false"
+							@keydown.escape.window="open = false"
+							x-show="open"
+							x-transition:enter="transition ease-out duration-200 transform"
+							x-transition:enter-start="opacity-0 -translate-y-2"
+							x-transition:enter-end="opacity-100 translate-y-0"
+							x-transition:leave="transition ease-out duration-200"
+							x-transition:leave-start="opacity-100"
+							x-transition:leave-end="opacity-0"
+							style="display: none"
+						>
+							<ul>
+								<li>
+									<a
+										class="font-medium text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-200 flex py-1 px-3"
+										href="#0"
+										@click="open = false"
+										@focus="open = true"
+										@focusout="open = false"
+										>Option 1</a
+									>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-200 flex py-1 px-3"
+										href="#0"
+										@click="open = false"
+										@focus="open = true"
+										@focusout="open = false"
+										>Option 2</a
+									>
+								</li>
+								<li>
+									<a
+										class="font-medium text-sm text-red-500 hover:text-red-600 flex py-1 px-3"
+										href="#0"
+										@click="open = false"
+										@focus="open = true"
+										@focusout="open = false"
+										>Remove</a
+									>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<!-- Details -->
+				<div class="grow flex flex-col justify-center mt-3">
+					<div class="text-xs text-gray-500 font-semibold uppercase mb-3">Details</div>
+					<div class="space-y-2">
+						<div>
+							<div class="flex justify-between text-sm mb-2">
+								<div class="text-gray-300">Payment Limits</div>
+								<div class="text-gray-400 italic">$780,00 <span class="text-gray-500 dark:text-gray-400">/</span> $1,500.00</div>
+							</div>
+							<div class="relative w-full h-2 bg-gray-600 rounded-sm">
+								<div
+									class="absolute inset-0 bg-green-400 rounded-full"
+									aria-hidden="true"
+									style="width: 50%"
+								></div>
+							</div>
+						</div>
+						<div>
+							<div class="flex justify-between text-sm mb-2">
+								<div class="text-gray-300">ATM Limits</div>
+								<div class="text-gray-400 italic">$179,00 <span class="text-gray-500 dark:text-gray-400">/</span> $1,000.00</div>
+							</div>
+							<div class="relative w-full h-2 bg-gray-600 rounded-sm">
+								<div
+									class="absolute inset-0 bg-green-400 rounded-full"
+									aria-hidden="true"
+									style="width: 35%"
+								></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bar chart (Cash Flow) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Cash Flow</h2>
+			</header>
+			<div class="px-5 py-3">
+				<div class="flex flex-wrap justify-between items-end gap-y-2 gap-x-4">
+					<div class="flex items-center">
+						<div class="text-3xl font-bold text-gray-800 dark:text-gray-100 mr-2">$1,347.09</div>
+						<div class="text-sm text-gray-500 dark:text-gray-400">Net</div>
+					</div>
+					<div
+						id="fintech-card-03-legend"
+						class="grow mb-1"
+					>
+						<ul class="flex flex-wrap gap-x-4 sm:justify-end">
+							<li>
+								<button style="display: inline-flex; align-items: center">
+									<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(132, 112, 255); pointer-events: none"></span
+									><span
+										class="text-gray-500 dark:text-gray-400"
+										style="font-size: 0.875rem; line-height: 1.5715"
+										>Inflow</span
+									>
+								</button>
+							</li>
+							<li>
+								<button style="display: inline-flex; align-items: center">
+									<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(210, 203, 255); pointer-events: none"></span
+									><span
+										class="text-gray-500 dark:text-gray-400"
+										style="font-size: 0.875rem; line-height: 1.5715"
+										>Outflow</span
+									>
+								</button>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!-- Horizontal bar chart (Cash Flow by Account) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Cash Flow by Account</h2>
+			</header>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div
+				id="fintech-card-04-legend"
+				class="px-5 py-4"
+			>
+				<ul class="flex flex-wrap gap-x-4">
+					<li>
+						<button style="display: inline-flex; align-items: center">
+							<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(132, 112, 255); pointer-events: none"></span
+							><span
+								class="text-gray-500 dark:text-gray-400"
+								style="font-size: 0.875rem; line-height: 1.5715"
+								>Inflow</span
+							>
+						</button>
+					</li>
+					<li>
+						<button style="display: inline-flex; align-items: center">
+							<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 8px; border-width: 3px; border-color: rgb(210, 203, 255); pointer-events: none"></span
+							><span
+								class="text-gray-500 dark:text-gray-400"
+								style="font-size: 0.875rem; line-height: 1.5715"
+								>Outflow</span
+							>
+						</button>
+					</li>
+				</ul>
+			</div>
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!-- Table (Recent Expenses) -->
+		<div class="col-span-full xl:col-span-6 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Recent Expenses</h2>
+			</header>
+			<div class="p-3">
+				<!-- Table -->
+				<div class="overflow-x-auto">
+					<table class="table-auto w-full dark:text-gray-300">
+						<!-- Table header -->
+						<thead class="text-xs uppercase text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-700/50 rounded-xs">
+							<tr>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Counterparty</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Account</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Date</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-right">Amount</div>
+								</th>
+							</tr>
+						</thead>
+						<!-- Table body -->
+						<tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700/60">
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-violet-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Form Builder CP</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>Revolut</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-gray-800 dark:text-gray-100 text-right">-$1,299.22</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-gray-900">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">PublicOne Inc.</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>Qonto</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-gray-800 dark:text-gray-100 text-right">-$272.88</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-green-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Imperial Hotel ****</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>Revolut</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-gray-800 dark:text-gray-100 text-right">-$999.44</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-sky-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Uber</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>N26</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-gray-800 dark:text-gray-100 text-right">-$1,029.77</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-[#EA4335]">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Google Limited UK</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>N26</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-gray-800 dark:text-gray-100 text-right">-$1,921.26</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="text-center border-t border-gray-100 dark:border-gray-700/60 px-2">
+					<a
+						class="block text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400 pt-4 pb-1"
+						href="#0"
+						>View All -&gt;</a
+					>
+				</div>
+			</div>
+		</div>
+
+		<!-- Table (Recent Earnings) -->
+		<div class="col-span-full xl:col-span-6 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Recent Earnings</h2>
+			</header>
+			<div class="p-3">
+				<!-- Table -->
+				<div class="overflow-x-auto">
+					<table class="table-auto w-full dark:text-gray-300">
+						<!-- Table header -->
+						<thead class="text-xs uppercase text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-700/50 rounded-xs">
+							<tr>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Counterparty</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Account</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Date</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-right">Amount</div>
+								</th>
+							</tr>
+						</thead>
+						<!-- Table body -->
+						<tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700/60">
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-sky-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Acme LTD UK</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>Revolut</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-green-600 text-right">+$1,299.22</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-violet-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Web.com</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>Qonto</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-green-600 text-right">+$1,200.88</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-[#24292E]">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Github Inc.</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>N26</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-green-600 text-right">+$499.99</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3">
+											<img
+												class="w-9 h-9 rounded-full"
+												src="./images/user-36-05.jpg"
+												width="36"
+												height="36"
+												alt="User 05"
+											/>
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Aprilynne Pills</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>Revolut</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-green-600 text-right">+$2,179.36</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap">
+									<div class="flex items-center">
+										<div class="shrink-0 rounded-full mr-2 sm:mr-3 bg-red-500">
+											<!--  Icono aca -->
+										</div>
+										<div class="font-medium text-gray-800 dark:text-gray-100">Form Builder PRO</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>Revolut</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div>22/01/2024</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-medium text-green-600 text-right">+$249.88</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="text-center border-t border-gray-100 dark:border-gray-700/60 px-2">
+					<a
+						class="block text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400 pt-4 pb-1"
+						href="#0"
+						>View All -&gt;</a
+					>
+				</div>
+			</div>
+		</div>
+
+		<!-- Line chart (Portfolio Returns) -->
+		<div class="flex flex-col col-span-full sm:col-span-12 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60 flex items-center">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Portfolio Returns</h2>
+			</header>
+			<div class="px-5 py-3">
+				<div class="text-sm italic mb-2">Hey Mark, you're very close to your goal:</div>
+				<div class="flex items-center">
+					<div class="text-3xl font-bold text-gray-800 dark:text-gray-100 mr-2">$5,247.09</div>
+					<div class="text-sm"><span class="font-medium text-yellow-600">97.4%</span></div>
+				</div>
+				<div class="text-sm text-gray-500 dark:text-gray-400">Out of $6,000</div>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!-- Line chart (Growth Portfolio) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60 flex items-center">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Growth Portfolio</h2>
+			</header>
+			<div class="px-5 py-3">
+				<div class="text-sm italic mb-2">Hey Mark, by age 65 you could have:</div>
+				<div class="text-3xl font-bold text-gray-800 dark:text-gray-100">$2M - $3.5M</div>
+				<div class="text-sm text-gray-500 dark:text-gray-400">Risk level 8</div>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!-- Pie chart (Portfolio Value) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60 flex items-center">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Portfolio Value</h2>
+			</header>
+			<div class="px-5 py-3">
+				<div class="text-sm italic mb-2">Hey Mark, here is the value of your portfolio:</div>
+				<div class="text-3xl font-bold text-gray-800 dark:text-gray-100">$224,807.27</div>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow flex flex-col justify-center">
+				<div>
+					<!-- Change the height attribute to adjust the chart height -->
+				</div>
+				<div
+					id="fintech-card-09-legend"
+					class="px-5 py-4"
+				>
+					<ul class="flex flex-wrap justify-center -m-1">
+						<li style="margin: 6px">
+							<button style="display: inline-flex; align-items: center">
+								<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 6px; border-width: 3px; border-color: rgb(75, 211, 125); pointer-events: none"></span
+								><span
+									class="text-gray-500 dark:text-gray-400"
+									style="font-size: 0.875rem; line-height: 1.5715"
+									>Cash</span
+								>
+							</button>
+						</li>
+						<li style="margin: 6px">
+							<button style="display: inline-flex; align-items: center">
+								<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 6px; border-width: 3px; border-color: rgb(247, 205, 76); pointer-events: none"></span
+								><span
+									class="text-gray-500 dark:text-gray-400"
+									style="font-size: 0.875rem; line-height: 1.5715"
+									>Commodities</span
+								>
+							</button>
+						</li>
+						<li style="margin: 6px">
+							<button style="display: inline-flex; align-items: center">
+								<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 6px; border-width: 3px; border-color: rgb(123, 200, 255); pointer-events: none"></span
+								><span
+									class="text-gray-500 dark:text-gray-400"
+									style="font-size: 0.875rem; line-height: 1.5715"
+									>Bonds</span
+								>
+							</button>
+						</li>
+						<li style="margin: 6px">
+							<button style="display: inline-flex; align-items: center">
+								<span style="display: block; width: 12px; height: 12px; border-radius: 9999px; margin-right: 6px; border-width: 3px; border-color: rgb(132, 112, 255); pointer-events: none"></span
+								><span
+									class="text-gray-500 dark:text-gray-400"
+									style="font-size: 0.875rem; line-height: 1.5715"
+									>Stock</span
+								>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<!-- Line charts (Stock graphs) -->
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-3 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<div class="px-5 pt-5">
+				<header>
+					<h3 class="text-sm font-semibold text-gray-500 uppercase mb-1"><span class="text-gray-800 dark:text-gray-100">Google</span> - Alphabet</h3>
+					<div class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">$2,860.96</div>
+					<div class="text-sm"><span class="font-medium text-red-500">-$49 (4,7%)</span> - Today</div>
+				</header>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-3 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<div class="px-5 pt-5">
+				<header>
+					<h3 class="text-sm font-semibold text-gray-500 uppercase mb-1"><span class="text-gray-800 dark:text-gray-100">Amzn</span> - Amazon Inc.</h3>
+					<div class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">$3,400.35</div>
+					<div class="text-sm"><span class="font-medium text-green-600">+$142 (3,7%)</span> - Today</div>
+				</header>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-3 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<div class="px-5 pt-5">
+				<header>
+					<h3 class="text-xs font-semibold text-gray-500 uppercase mb-1"><span class="text-gray-800 dark:text-gray-100">Twtr</span> - Twitter Inc.</h3>
+					<div class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">$43.07</div>
+					<div class="text-sm"><span class="font-medium text-green-600">+$4,20 (9,2%)</span> - Today</div>
+				</header>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+		<div class="flex flex-col col-span-full sm:col-span-6 xl:col-span-3 bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<div class="px-5 pt-5">
+				<header>
+					<h3 class="text-sm font-semibold text-gray-500 uppercase mb-1"><span class="text-gray-800 dark:text-gray-100">Facebook</span> - Meta Inc.</h3>
+					<div class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">$333.79</div>
+					<div class="text-sm"><span class="font-medium text-green-600">+$19,70 (4%)</span> - Today</div>
+				</header>
+			</div>
+			<!-- Chart built with Chart.js 3 -->
+			<!-- Check out src/js/fintech-charts.js for config -->
+			<div class="grow">
+				<!-- Change the height attribute to adjust the chart height -->
+			</div>
+		</div>
+
+		<!-- Table (Market Trends) -->
+		<div class="col-span-full bg-white dark:bg-gray-800 shadow-xs rounded-xl">
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Market Trends</h2>
+			</header>
+			<div class="p-3">
+				<!-- Table -->
+				<div class="overflow-x-auto">
+					<table class="table-auto w-full dark:text-gray-300">
+						<!-- Table header -->
+						<thead class="text-xs uppercase text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-700/50 rounded-xs">
+							<tr>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Market</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Mkt Cap</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Chart</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Price</div>
+								</th>
+								<th class="p-2 whitespace-nowrap">
+									<div class="font-semibold text-left">Chg. (24h)</div>
+								</th>
+							</tr>
+						</thead>
+						<!-- Table body -->
+						<tbody class="text-sm font-medium divide-y divide-gray-100 dark:divide-gray-700/60">
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap md:w-1/2">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>
+											<div class="text-gray-800 dark:text-gray-100 uppercase">Gvolt</div>
+											<div class="text-xs text-gray-500">Greenvolt Energias</div>
+										</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-normal text-left">33.94B</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<!-- Chart built with Chart.js 3 -->
+									<!-- Check out src/js/fintech-charts.js for config -->
+									<div class="w-[96px]">
+										<!-- Change the height attribute to adjust the chart height -->
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left">$43.07</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left text-green-500">+$4.20 (4%)</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap md:w-1/2">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>
+											<div class="text-gray-800 dark:text-gray-100 uppercase">Fb</div>
+											<div class="text-xs text-gray-500">Meta Inc.</div>
+										</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-normal text-left">903.71B</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<!-- Chart built with Chart.js 3 -->
+									<!-- Check out src/js/fintech-charts.js for config -->
+									<div class="w-[96px]">
+										<!-- Change the height attribute to adjust the chart height -->
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left">$324.81</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left text-green-500">+$12.20 (3.7%)</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap md:w-1/2">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>
+											<div class="text-gray-800 dark:text-gray-100 uppercase">Googl</div>
+											<div class="text-xs text-gray-500">Alphabet Inc.</div>
+										</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-normal text-left">1.70T</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<!-- Chart built with Chart.js 3 -->
+									<!-- Check out src/js/fintech-charts.js for config -->
+									<div class="w-[96px]">
+										<!-- Change the height attribute to adjust the chart height -->
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left">$2,860.96</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left text-red-500">-$12.20 (3.7%)</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap md:w-1/2">
+									<div class="flex items-center">
+										<!--  Icono aca -->
+										<div>
+											<div class="text-gray-800 dark:text-gray-100 uppercase">Aapl</div>
+											<div class="text-xs text-gray-500">Apple Inc.</div>
+										</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-normal text-left">2.77T</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<!-- Chart built with Chart.js 3 -->
+									<!-- Check out src/js/fintech-charts.js for config -->
+									<div class="w-[96px]">
+										<!-- Change the height attribute to adjust the chart height -->
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left">$168.55</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left text-green-500">+$7.44 (1.4%)</div>
+								</td>
+							</tr>
+							<!-- Row -->
+							<tr>
+								<td class="p-2 whitespace-nowrap md:w-1/2">
+									<div class="flex items-center">
+										<!-- ICONO ACA -->
+										<div>
+											<div class="text-gray-800 dark:text-gray-100 uppercase">Coin</div>
+											<div class="text-xs text-gray-500">Coinbase Global Inc.</div>
+										</div>
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="font-normal text-left">50.89B</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<!-- Chart built with Chart.js 3 -->
+									<!-- Check out src/js/fintech-charts.js for config -->
+									<div class="w-[96px]">
+										<!-- Change the height attribute to adjust the chart height -->
+									</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left">$236.48</div>
+								</td>
+								<td class="p-2 whitespace-nowrap">
+									<div class="text-left text-red-500">-$24,30 (6.2%)</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

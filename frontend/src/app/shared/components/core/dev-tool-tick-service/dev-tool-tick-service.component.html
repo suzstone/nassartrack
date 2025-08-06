@@ -1,0 +1,18 @@
+<ng-template
+	appDevTool
+	[registerTool]="'Tick Service'"
+>
+	<div class="text-xs">
+		<div class="font-medium text-slate-800 mb-2">Tick Service</div>
+
+		<div class="flex flex-row gap-2">
+			<ul>
+				<li> Frame ID: {{ frameId }} </li>
+				<li> Registered Callbacks: {{ callbacks.length }} </li>
+				<li *ngFor="let callback of callbacks">
+					{{ callback | json }}
+				</li>
+			</ul>
+		</div>
+	</div>
+</ng-template>

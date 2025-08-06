@@ -1,0 +1,24 @@
+/* Estilos para el componente de detalles del expediente */
+/* Todos los estilos se manejan con clases de Tailwind CSS */
+
+/* Estilos para el overlay del CDK */
+.cdk-overlay-pane {
+  z-index: 1000;
+}
+
+.cdk-overlay-backdrop {
+  z-index: 999;
+}
+
+.cdk-overlay-dark-backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+// Ocultar scrollbar en navegadores webkit
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+  &::-webkit-scrollbar {
+    display: none;  /* Safari and Chrome */
+  }
+}

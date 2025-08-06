@@ -1,0 +1,94 @@
+<app-dev-tools></app-dev-tools>
+
+<!-- Tool css breakpoints -->
+<ng-template
+	appDevTool
+	[registerTool]="'CSS Breakpoints'"
+>
+	<div class="text-xs">
+		<div class="font-medium text-slate-800 mb-2">Actives Breakpoints</div>
+
+		<div class="flex flex-row gap-2">
+			<div
+				class="inline-flex px-4 py-2 rounded-sm text-sm bg-white shadow-lg border border-slate-200 text-slate-600 xs:bg-indigo-500 xs:text-white"
+				title="width >= 480px"
+			>
+				<div class="flex w-full justify-between items-start">
+					<div class="flex">
+						<div>XS.</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="inline-flex px-4 py-2 rounded-sm text-sm bg-white shadow-lg border border-slate-200 text-slate-600 sm:bg-indigo-500 sm:text-white"
+				title="width >= 640px"
+			>
+				<div class="flex w-full justify-between items-start">
+					<div class="flex">
+						<div>SM.</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="inline-flex px-4 py-2 rounded-sm text-sm bg-white shadow-lg border border-slate-200 text-slate-600 md:bg-indigo-500 md:text-white"
+				title="width >= 768px"
+			>
+				<div class="flex w-full justify-between items-start">
+					<div class="flex">
+						<div>MD.</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="inline-flex px-4 py-2 rounded-sm text-sm bg-white shadow-lg border border-slate-200 text-slate-600 lg:bg-indigo-500 lg:text-white"
+				title="width >= 1024px"
+			>
+				<div class="flex w-full justify-between items-start">
+					<div class="flex">
+						<div>LG.</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="inline-flex px-4 py-2 rounded-sm text-sm bg-white shadow-lg border border-slate-200 text-slate-600 xl:bg-indigo-500 xl:text-white"
+				title="width >= 1280px"
+			>
+				<div class="flex w-full justify-between items-start">
+					<div class="flex">
+						<div>XL.</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="inline-flex px-4 py-2 rounded-sm text-sm bg-white shadow-lg border border-slate-200 text-slate-600 2xl:bg-indigo-500 2xl:text-white"
+				title="width >= 1536px"
+			>
+				<div class="flex w-full justify-between items-start">
+					<div class="flex">
+						<div>2XL.</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</ng-template>
+
+<ng-template
+	appDevTool
+	[registerTool]="'Time Zone Debbuger'"
+>
+	<div class="text-xs">
+		<div class="font-medium text-slate-800 mb-2">Tick Service</div>
+
+		<div class="flex flex-row gap-2"> </div>
+	</div>
+</ng-template>
+
+<main class="bg-white dark:bg-gray-900">
+    <router-outlet />
+</main>

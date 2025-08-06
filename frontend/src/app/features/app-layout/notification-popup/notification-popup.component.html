@@ -1,0 +1,234 @@
+<div
+	class="z-10 min-w-80 w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+>
+	<div
+		class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase pt-1.5 pb-2 px-4 flex items-center justify-between"
+	>
+		Notificaciones
+		<div class="flex items-center gap-2">
+			<app-square-button
+				[icon]="'fa-solid fa-bars-filter'"
+				[appBaseOverlayTrigger]="filtersOverlay"
+			></app-square-button>
+			<app-square-button
+				[icon]="'fa-solid fa-ellipsis'"
+				[appBaseOverlayTrigger]="optionsOverlay"
+			></app-square-button>
+		</div>
+	</div>
+	<ul>
+		<li class="border-b border-gray-200 dark:border-gray-700/60 last:border-0">
+			<a class="block py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/20">
+				<div>
+					<div class="mb-2">
+						<app-user-info
+							[name]="'David Lerin Martinez'"
+							[email]="'dlerinmorfius09@gmail.com'"
+						></app-user-info>
+					</div>
+					<div>
+						<span class="block text-sm mb-2"
+							>📋
+							<span class="font-medium text-gray-800 dark:text-gray-100"
+								>Nuevo expediente asignado</span
+							>
+							Se ha asignado el caso "García vs. Empresa XYZ" a tu cartera. Revisa los
+							documentos iniciales y agenda la primera asesoría.</span
+						>
+					</div>
+				</div>
+
+				<span class="block text-xs font-medium text-gray-400 dark:text-gray-500"
+					>Hace 2 horas</span
+				>
+			</a>
+		</li>
+		<li class="border-b border-gray-200 dark:border-gray-700/60 last:border-0">
+			<a class="block py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/20">
+				<span class="block text-sm mb-2"
+					>⏰
+					<span class="font-medium text-gray-800 dark:text-gray-100"
+						>Recordatorio de audiencia</span
+					>
+					Audiencia programada para mañana a las 10:00 AM en el caso "Martínez - Despido
+					Laboral". Revisa los documentos preparatorios.</span
+				>
+				<span class="block text-xs font-medium text-gray-400 dark:text-gray-500">Ayer</span>
+			</a>
+		</li>
+		<li class="border-b border-gray-200 dark:border-gray-700/60 last:border-0">
+			<a class="block py-2 px-4 hover:bg-gray-50 dark:hover:bg-gray-700/20">
+				<span class="block text-sm mb-2"
+					>📄<span class="font-medium text-gray-800 dark:text-gray-100"
+						>Documento pendiente de revisión</span
+					>
+					El contrato comercial para el cliente "Juan Pérez" requiere tu revisión antes de
+					la fecha límite del 20 de marzo.</span
+				>
+				<span class="block text-xs font-medium text-gray-400 dark:text-gray-500"
+					>Hace 3 días</span
+				>
+			</a>
+		</li>
+	</ul>
+</div>
+
+<app-base-overlay
+	#filtersOverlay
+	[positions]="[
+		{
+			originX: 'end',
+			originY: 'bottom',
+			overlayX: 'end',
+			overlayY: 'top'
+		}
+	]"
+>
+	<div
+		class="z-10 min-w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+	>
+		<div
+			class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase pt-1.5 pb-2 px-3"
+		>
+			Filtros
+		</div>
+		<ul>
+			<li>
+				<a
+					class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+				>
+					<div class="flex items-center gap-2">
+						<app-icon
+							[icon]="'fa-regular fa-inbox'"
+							[size]="'sm'"
+							[color]="'text-gray-500/80 dark:text-gray-400/80'"
+						></app-icon>
+
+						<span>Leídas y no leídas</span>
+					</div>
+					<div>
+						<app-icon
+							[icon]="'fa-regular fa-check'"
+							[size]="'sm'"
+							[color]="
+								'text-gray-500/80 dark:text-gray-400/80 opacity-0 group-hover:opacity-50'
+							"
+							[ngClass]="{
+								'!opacity-100': true
+							}"
+						></app-icon>
+					</div>
+				</a>
+			</li>
+			<li>
+				<a
+					class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+				>
+					<div class="flex items-center gap-2">
+						<app-icon
+							[icon]="'fa-regular fa-envelope-dot'"
+							[size]="'sm'"
+							[color]="'text-gray-500/80 dark:text-gray-400/80'"
+						></app-icon>
+
+						<span>No leídas</span>
+					</div>
+					<div>
+						<app-icon
+							[icon]="'fa-regular fa-check'"
+							[size]="'sm'"
+							[color]="
+								'text-gray-500/80 dark:text-gray-400/80 opacity-0 group-hover:opacity-50'
+							"
+							[ngClass]="{
+								'!opacity-100': false
+							}"
+						></app-icon>
+					</div>
+				</a>
+			</li>
+			<li>
+				<a
+					class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group"
+				>
+					<div class="flex items-center gap-2">
+						<app-icon
+							[icon]="'fa-regular fa-box-archive'"
+							[size]="'sm'"
+							[color]="'text-gray-500/80 dark:text-gray-400/80'"
+						></app-icon>
+
+						<span>Archivadas</span>
+					</div>
+					<div>
+						<app-icon
+							[icon]="'fa-regular fa-check'"
+							[size]="'sm'"
+							[color]="
+								'text-gray-500/80 dark:text-gray-400/80 opacity-0 group-hover:opacity-50'
+							"
+							[ngClass]="{
+								'!opacity-100': false
+							}"
+						></app-icon>
+					</div>
+				</a>
+			</li>
+		</ul>
+	</div>
+</app-base-overlay>
+
+<app-base-overlay
+	#optionsOverlay
+	[positions]="[
+		{
+			originX: 'end',
+			originY: 'bottom',
+			overlayX: 'end',
+			overlayY: 'top'
+		}
+	]"
+>
+	<div
+		class="z-10 min-w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden mt-1"
+	>
+		<ul>
+			<li>
+				<a
+					class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+				>
+					<app-icon
+						[icon]="'fa-regular fa-square-check'"
+						[size]="'sm'"
+						[color]="'text-gray-500/80 dark:text-gray-400/80'"
+					></app-icon>
+					<span>Marcar todas como leídas</span>
+				</a>
+			</li>
+			<li>
+				<a
+					class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+				>
+					<app-icon
+						[icon]="'fa-regular fa-box-archive'"
+						[size]="'sm'"
+						[color]="'text-gray-500/80 dark:text-gray-400/80'"
+					></app-icon>
+					<span>Archivar todas</span>
+				</a>
+			</li>
+			<li>
+				<a
+					class="font-medium text-sm flex items-center gap-2 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer"
+				>
+					<app-icon
+						[icon]="'fa-regular fa-check-to-slot'"
+						[size]="'sm'"
+						[color]="'text-gray-500/80 dark:text-gray-400/80'"
+					></app-icon>
+					<span>Archivar todas como leídas</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+</app-base-overlay>

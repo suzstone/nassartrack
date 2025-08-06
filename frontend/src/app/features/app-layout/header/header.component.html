@@ -1,0 +1,144 @@
+<header
+	class="sticky top-0 before:absolute before:inset-0 before:backdrop-blur-md before:bg-white/90 dark:before:bg-gray-800/90 lg:before:bg-gray-100/90 dark:lg:before:bg-gray-900/90 before:-z-10 max-lg:shadow-xs z-30"
+>
+	<div class="px-4 sm:px-6 lg:px-8">
+		<div
+			class="flex items-center justify-between h-16 lg:border-b border-gray-200 dark:border-gray-700/60"
+		>
+			<!-- Header: Left side -->
+			<div class="flex">
+				<!-- Hamburger button -->
+				<button
+					class="text-gray-500 hover:text-gray-600 dark:hover:text-gray-400 lg:hidden cursor-pointer"
+					appClickStop
+					(clickStop)="toggleSidebar()"
+				>
+					<span class="sr-only">Open sidebar</span>
+					<svg
+						class="w-6 h-6 fill-current"
+						viewBox="0 0 24 24"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect
+							x="4"
+							y="5"
+							width="16"
+							height="2"
+						></rect>
+						<rect
+							x="4"
+							y="11"
+							width="16"
+							height="2"
+						></rect>
+						<rect
+							x="4"
+							y="17"
+							width="16"
+							height="2"
+						></rect>
+					</svg>
+				</button>
+			</div>
+			<!-- Header: Right side -->
+			<div class="flex items-center gap-2">
+
+				<app-base-overlay #notificationsOverlay>
+					<app-notification-popup></app-notification-popup>
+				</app-base-overlay>
+
+				<!-- Dark mode toggle -->
+				<app-header-item-button (click)="toggleDarkMode()">
+					<app-icon
+						[icon]="'fa-regular fa-sun-bright'"
+						[size]="'lg'"
+						[color]="'fill-current text-gray-500/80 dark:text-gray-400/80'"
+						[wrapperNgClass]="'dark:hidden'"
+					></app-icon>
+					<app-icon
+						[icon]="'fa-regular fa-moon-stars'"
+						[size]="'lg'"
+						[color]="'fill-current text-gray-500/80 dark:text-gray-400/80'"
+						[wrapperNgClass]="'hidden dark:flex'"
+					></app-icon>
+				</app-header-item-button>
+
+				<!-- Divider -->
+				<hr class="w-px h-6 bg-gray-200 dark:bg-gray-700/60 border-none" />
+
+				<!-- User button -->
+				<button
+					class="inline-flex justify-center items-center group"
+					[appBaseOverlayTrigger]="userMenuOverlay"
+					*ngIf="currentUser$ | async as currentUser"
+				>
+					<img
+						class="w-8 h-8 rounded-full"
+						[src]="userAvatar"
+						width="32"
+						height="32"
+						[alt]="'Avatar de ' + currentUser.nombre_completo"
+						(error)="onImageError($event)"
+					/>
+					<div class="flex items-center truncate">
+						<span
+							class="truncate ml-2 text-sm font-medium text-gray-600 dark:text-gray-100 group-hover:text-gray-800 dark:group-hover:text-white"
+							>{{ currentUser.nombre_completo }}</span
+						>
+						<app-icon
+							icon="fa-solid fa-chevron-down"
+							size="sm"
+							color="text-gray-400 dark:text-gray-500"
+							ngClass="ml-1 flex-shrink-0"
+						></app-icon>
+					</div>
+				</button>
+
+				<app-base-overlay
+					#userMenuOverlay
+					[positions]="[
+						{
+							originX: 'end',
+							originY: 'bottom',
+							overlayX: 'end',
+							overlayY: 'top'
+						}
+					]"
+				>
+					<div
+						class="z-10 min-w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/60 py-1.5 rounded-lg shadow-lg overflow-hidden"
+					>
+						<div
+							class="pt-0.5 pb-2 px-3 mb-1 border-b border-gray-200 dark:border-gray-700/60"
+							*ngIf="currentUser$ | async as currentUser"
+						>
+							<div class="font-medium text-gray-800 dark:text-gray-100"
+								>{{ currentUser.nombre_completo }}</div
+							>
+							<div class="text-xs text-gray-500 dark:text-gray-400 italic"
+								>{{ currentUser.rol }}</div
+							>
+						</div>
+						<ul>
+							<li>
+								<button
+									class="font-medium text-sm flex justify-between items-center gap-4 py-1 px-3 hover:bg-gray-50 dark:hover:bg-slate-700/20 cursor-pointer group w-full text-left"
+									(click)="cerrarSesion()"
+								>
+									<div class="flex items-center gap-2">
+										<app-icon
+											icon="fa-solid fa-sign-out-alt"
+											size="sm"
+											color="text-gray-500/80 dark:text-gray-400/80"
+										></app-icon>
+										<span>Cerrar Sesión</span>
+									</div>
+								</button>
+							</li>
+						</ul>
+					</div>
+				</app-base-overlay>
+			</div>
+		</div>
+	</div>
+</header>

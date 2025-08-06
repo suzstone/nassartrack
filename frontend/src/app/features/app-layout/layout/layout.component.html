@@ -1,0 +1,15 @@
+<div class="flex h-[100dvh] overflow-hidden">
+	<!-- Sidebar -->
+	<app-sidebar></app-sidebar>
+
+	<!-- Content area -->
+	<div class="relative flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+		<!-- Header -->
+		<app-header></app-header>
+
+		<!-- Content -->
+		<main class="relative grow bg-gray-100/90 dark:bg-gray-900/90">
+			<router-outlet />
+		</main>
+	</div>
+</div>

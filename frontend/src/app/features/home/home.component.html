@@ -1,0 +1,643 @@
+<div class="px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[96rem] mx-auto">
+	<!-- Page header -->
+	<div
+		*appRoleIdBased="[1]"
+		class="sm:flex sm:justify-between sm:items-center mb-8"
+	>
+		<!-- Left: Title -->
+		<div class="mb-4 sm:mb-0">
+			<h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold"
+				>Dashboard</h1
+			>
+		</div>
+	</div>
+
+	<div
+		*appRoleIdBased="[2]"
+		class="sm:flex sm:justify-between sm:items-center mb-8"
+	>
+		<!-- Left: Title -->
+		<div class="mb-4 sm:mb-0">
+			<h1 class="text-2xl md:text-3xl text-gray-800 dark:text-gray-100 font-bold"
+				>Mi Panel de Abogado</h1
+			>
+		</div>
+		<!-- Right: Quick actions -->
+		<div class="flex flex-wrap gap-2">
+			<a
+				routerLink="/dossiers/create"
+				class="btn bg-gray-900 text-gray-100 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 dark:hover:bg-white"
+			>
+				<svg
+					class="fill-current shrink-0 xs:hidden"
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M15 7H9V1c0-.6-.4-1-1-1S7 .4 7 1v6H1c-.6 0-1 .4-1 1s.4 1 1 1h6v6c0 .6.4 1 1 1s1-.4 1-1V9h6c.6 0 1-.4 1-1s-.4-1-1-1z"
+					></path>
+				</svg>
+				<span class="max-xs:sr-only">Crear Expediente</span>
+			</a>
+			<button class="btn bg-sky-500 hover:bg-sky-600 text-white">
+				<svg
+					class="w-4 h-4 fill-current opacity-50 shrink-0"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M8 0C3.6 0 0 3.6 0 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 12c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm1-3H7V4h2v5z"
+					/>
+				</svg>
+				<span>Agendar Asesoría</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- Cards -->
+	<div class="grid grid-cols-12 gap-6">
+
+
+		<!-- Tarjeta de bienvenida personalizada -->
+
+		<!-- Admin -->
+		<div
+			*appRoleIdBased="[1]"
+			class="flex flex-col col-span-full bg-white dark:bg-gray-800 shadow-xs rounded-xl"
+		>
+			<div class="px-5 py-6">
+				<div class="md:flex md:justify-between md:items-center">
+					<!-- Left side -->
+					<div class="flex items-center mb-4 md:mb-0">
+						<!-- Avatar -->
+						<div class="mr-4">
+							<div
+								class="w-16 h-16 rounded-full bg-violet-500 flex items-center justify-center overflow-hidden"
+							>
+								<img
+									class="w-full h-full fill-current text-white"
+									src="/assets/img/placeholders/profile-placeholder.png"
+								/>
+							</div>
+						</div>
+						<!-- User info -->
+						<div>
+							<div>
+								¡Hola
+								<strong class="font-medium text-gray-800 dark:text-gray-100"
+									>Administrador</strong
+								>
+								👋, aquí tienes un resumen de tu sistema:
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Abogado, Cliente -->
+		<div
+			*appRoleIdBased="[2,3]"
+			class="flex flex-col col-span-full bg-white dark:bg-gray-800 shadow-xs rounded-xl"
+		>
+			<div class="px-5 py-6">
+				<div class="sm:flex sm:justify-between sm:items-center">
+					<!-- Left side -->
+					<div class="flex items-center">
+						<!-- Avatar -->
+						<div class="mr-4">
+							<div
+								class="w-16 h-16 rounded-full overflow-hidden bg-violet-500 flex items-center justify-center"
+							>
+								<img
+									class="w-full h-full fill-current text-white"
+									src="/assets/img/placeholders/profile-placeholder.png"
+								/>
+							</div>
+						</div>
+						<!-- User info -->
+						<div>
+							<ng-container *ngIf="currentUser$ | async as user; else loadingUser">
+								<div>
+									{{ getSaludo() }}
+									<strong class="font-medium text-gray-800 dark:text-gray-100">
+										{{ user.nombres }} {{ user.apellidos }}
+									</strong>
+									👋!
+								</div>
+							</ng-container>
+							<ng-template #loadingUser>
+								<div class="mb-2">
+									{{ getSaludo() }}
+									<strong class="font-medium text-gray-800 dark:text-gray-100">
+										<div class="inline-block animate-pulse bg-gray-300 dark:bg-gray-600 h-4 w-32 rounded"></div>
+									</strong>
+									👋!
+								</div>
+								<div class="text-sm text-gray-500 dark:text-gray-400">
+									<div class="inline-block animate-pulse bg-gray-300 dark:bg-gray-600 h-3 w-48 rounded"></div>
+								</div>
+							</ng-template>
+						</div>
+					</div>
+					<!-- Right side -->
+					<div class="hidden sm:flex items-center space-x-4">
+						<div class="text-center">
+							<div class="text-2xl font-bold text-violet-500">
+								<ng-container *ngIf="expedientesActivosUsuario$ | async as expedientesActivos; else loadingExpedientesActivos">
+									{{ expedientesActivos.count }}
+								</ng-container>
+								<ng-template #loadingExpedientesActivos>
+									<div *ngIf="loadingExpedientesActivosUsuario" class="inline-block">
+										<div class="animate-spin rounded-full border-b-2 border-violet-500 h-6 w-6"></div>
+									</div>
+									<span *ngIf="!loadingExpedientesActivosUsuario">0</span>
+								</ng-template>
+							</div>
+							<div class="text-sm text-gray-500 dark:text-gray-400"
+								>Expedientes Activos</div
+							>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Próximas asesorías -->
+		<div
+			*appRoleIdBased="[2,3]"
+			class="flex flex-col col-span-full xl:col-span-6 bg-white dark:bg-gray-800 shadow-xs rounded-xl"
+		>
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Próximas Asesorías</h2>
+			</header>
+			<div class="grow p-3">
+				<div class="flex flex-col h-full">
+					<div class="grow">
+						<!-- Loading state -->
+						<div
+							*ngIf="loadingProximasAsesorias"
+							class="flex justify-center items-center h-full"
+						>
+							<app-loader
+								message="Cargando asesorias..."
+								size="md"
+							></app-loader>
+						</div>
+
+						<!-- Error state -->
+						<div
+							*ngIf="!loadingProximasAsesorias && !proximasAsesorias$"
+							class="flex justify-center items-center h-full"
+						>
+							<div class="text-center py-8 text-gray-500">
+								<p>No se pudieron cargar las asesorías</p>
+							</div>
+						</div>
+
+						<!-- Empty state -->
+						<div
+							*ngIf="
+								!loadingProximasAsesorias &&
+								(proximasAsesorias$ | async)?.length === 0
+							"
+							class="flex justify-center items-center h-full"
+						>
+							<div class="text-center py-8 text-gray-500">
+								<p>No hay próximas asesorías programadas</p>
+							</div>
+						</div>
+
+						<!-- Asesorías dinámicas -->
+						<div *ngIf="proximasAsesorias$ | async as asesorias"
+							class="space-y-3 mb-4"
+						>
+							<div
+								*ngFor="let asesoria of asesorias; let i = index"
+								class="bg-violet-50 dark:bg-violet-500/10 shadow-xs rounded-xl px-4 py-3"
+							>
+								<div
+									class="xs:flex justify-between items-center space-y-3 md:space-y-0"
+								>
+									<!-- Left side -->
+									<div class="flex items-start space-x-3 m-0">
+										<div class="w-10 h-10 shrink-0 mt-1">
+											<div
+												class="w-10 h-10 rounded-full overflow-hidden bg-violet-500 flex items-center justify-center"
+											>
+												<img src="/assets/img/placeholders/profile-placeholder.png" alt="Avatar" class="w-full h-full">
+											</div>
+										</div>
+										<div>
+											<a
+												class="inline-flex font-semibold text-gray-800 dark:text-gray-100 hover:text-violet-500"
+												[routerLink]="['/dossiers', asesoria.id_expediente, 'details']"
+												[queryParams]="{ search: asesoria.titulo, tab: 'actividades' }"
+											>
+												{{ asesoria.titulo }}
+											</a>
+											<div *appRoleIdBased="[2]" class="text-sm text-gray-500 dark:text-gray-400">
+												{{ asesoria.tipo_asesoria_nombre }} -
+												{{ asesoria.cliente_nombres }} {{ asesoria.cliente_apellidos }}
+											</div>
+											<div *appRoleIdBased="[3]" class="text-sm text-gray-500 dark:text-gray-400">
+												Asesor: {{ asesoria.abogado_nombres }} {{ asesoria.abogado_apellidos }} -
+												Asesoría: {{ asesoria.tipo_asesoria_nombre }}
+											</div>
+											<div class="text-xs text-violet-500 font-medium">
+												{{ formatearFechaAsesoria(asesoria.fecha) }}
+											</div>
+										</div>
+									</div>
+									<!-- Right side -->
+									<div class="flex items-center justify-between space-x-3">
+										<div
+											class="ml-12 xs:ml-0 text-xs inline-flex font-medium rounded-full text-center px-2.5 py-1"
+											[class]="
+												getEstadoAsesoriaColor(
+													asesoria.estado_asesoria_nombre || ''
+												) +
+												' ' +
+												getEstadoAsesoriaTextColor(
+													asesoria.estado_asesoria_nombre || ''
+												)
+											"
+										>
+											{{ asesoria.estado_asesoria_nombre || 'Pendiente' }}
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- Card footer -->
+					<div
+						class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60"
+					>
+						<a
+							class="cursor-pointer text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+							routerLink="/advices"
+						>
+							Ver Todas las Asesorias -&gt;
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Expedientes recientes -->
+		<div
+			*appRoleIdBased="[2,3]"
+			class="flex flex-col col-span-full xl:col-span-6 bg-white dark:bg-gray-800 shadow-xs rounded-xl"
+		>
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100"
+					>Expedientes Recientes</h2
+				>
+			</header>
+			<div class="grow p-3">
+				<div class="flex flex-col h-full">
+					<div class="grow">
+						<!-- Loading state -->
+						<div
+							*ngIf="loadingExpedientesRecientes"
+							class="flex justify-center items-center h-full"
+						>
+							<app-loader
+								message="Cargando expedientes..."
+								size="md"
+							></app-loader>
+						</div>
+
+						<!-- Error state -->
+						<div
+							*ngIf="!loadingExpedientesRecientes && !expedientesRecientes$"
+							class="flex justify-center items-center h-full"
+						>
+							<div class="text-center py-8 text-gray-500">
+								<p>No se pudieron cargar los expedientes</p>
+							</div>
+						</div>
+
+						<!-- Empty state -->
+						<div
+							*ngIf="
+								!loadingExpedientesRecientes &&
+								(expedientesRecientes$ | async)?.length === 0
+							"
+							class="flex justify-center items-center h-full"
+						>
+							<div class="text-center py-8 text-gray-500">
+								<p>No hay expedientes recientes</p>
+							</div>
+						</div>
+
+						<!-- Data content -->
+						<div
+							*ngIf="expedientesRecientes$ | async as expedientes"
+							class="space-y-3 mb-4"
+						>
+							<div
+								*ngFor="let expediente of expedientes; let i = index"
+								[class]="
+									getEstadoColor(expediente.estado_nombre || '') +
+									' shadow-xs rounded-xl px-4 py-3'
+								"
+							>
+								<div
+									class="xs:flex justify-between items-center space-y-3 md:space-y-0"
+								>
+									<!-- Left side -->
+									<div class="flex items-start space-x-3 m-0">
+										<div class="w-10 h-10 shrink-0 mt-1">
+											<div
+												[class]="
+													getEstadoIconColor(
+														expediente.estado_nombre || ''
+													) +
+													' w-10 h-10 rounded-full flex items-center justify-center'
+												"
+											>
+												<app-icon
+													icon="fa-solid fa-folder"
+													size="sm"
+													color="text-white"
+												></app-icon>
+											</div>
+										</div>
+										<div>
+											<a
+												class="inline-flex font-semibold text-gray-800 dark:text-gray-100 hover:text-violet-500"
+												[routerLink]="[
+													'/dossiers',
+													expediente.id,
+													'details'
+												]"
+											>
+												{{ expediente.titulo }}
+											</a>
+											<div class="text-sm text-gray-500 dark:text-gray-400">
+												{{ expediente.tipo_asesoria_nombre }}
+											</div>
+											<div
+												class="text-xs font-medium"
+												[class]="
+													getEstadoTextColor(
+														expediente.estado_nombre || ''
+													)
+												"
+											>
+												{{ formatearFecha(expediente.fecha_creacion) }}
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- Card footer -->
+					<div
+						class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60"
+					>
+						<a
+							class="cursor-pointer text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+							routerLink="/dossiers"
+						>
+							Ver Todos los Expedientes -&gt;
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Reporte de usuarios -->
+		<div
+			*appRoleIdBased="[1]"
+			class="flex flex-col col-span-full sm:col-span-6 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl"
+		>
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Usuarios por Rol</h2>
+			</header>
+			<div class="grow p-3">
+				<div class="flex flex-col h-full">
+					<!-- Card content -->
+					<div class="grow">
+						<ul
+							class="flex justify-between text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold px-2 space-x-2"
+						>
+							<li>Rol</li>
+							<li>Usuarios</li>
+						</ul>
+
+						<!-- Loading state -->
+						<app-loader
+							*ngIf="loadingUsuarios"
+							message="Cargando usuarios..."
+							size="md"
+						></app-loader>
+
+						<!-- Data content -->
+						<ul
+							*ngIf="usuariosPorRol$ | async as reporte"
+							class="space-y-1 text-sm text-gray-800 dark:text-gray-100 mt-3 mb-4"
+						>
+							<li
+								*ngFor="let item of reporte.usuariosPorRol"
+								class="relative px-2 py-1"
+							>
+								<div
+									class="absolute inset-0 bg-violet-100 dark:bg-violet-500/20 rounded-r"
+									aria-hidden="true"
+									[style.width.%]="item.porcentaje"
+								></div>
+								<div class="relative flex justify-between space-x-2">
+									<div>{{ item.rol }}</div>
+									<div class="font-medium">{{ item.cantidad }}</div>
+								</div>
+							</li>
+						</ul>
+
+						<!-- Error state -->
+						<div
+							*ngIf="!loadingUsuarios && !usuariosPorRol$"
+							class="text-center py-8 text-gray-500"
+						>
+							<p>No se pudieron cargar los datos</p>
+						</div>
+					</div>
+					<!-- Card footer -->
+					<div
+						class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60"
+					>
+						<a
+							class="text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+							routerLink="/users"
+							>Ver Usuarios -&gt;</a
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Reporte de expedientes -->
+		<div
+			*appRoleIdBased="[1]"
+			class="flex flex-col col-span-full sm:col-span-6 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl"
+		>
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100"
+					>Estado de Expedientes</h2
+				>
+			</header>
+			<div class="grow p-3">
+				<div class="flex flex-col h-full">
+					<!-- Card content -->
+					<div class="grow">
+						<ul
+							class="flex justify-between text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold px-2 space-x-2"
+						>
+							<li>Estado</li>
+							<li>Cantidad</li>
+						</ul>
+
+						<ul class="space-y-1 text-sm text-gray-800 dark:text-gray-100 mt-3 mb-4">
+							<!-- Loading state -->
+							<app-loader
+								*ngIf="loadingExpedientes"
+								message="Cargando expedientes..."
+								size="md"
+							></app-loader>
+
+							<!-- Error state -->
+							<div
+								*ngIf="!loadingExpedientes && !expedientesPorEstado$"
+								class="text-center py-4"
+							>
+								<p class="text-sm text-red-500">Error al cargar expedientes</p>
+							</div>
+
+							<!-- Data -->
+							<ng-container *ngIf="expedientesPorEstado$ | async as expedientes">
+								<li
+									*ngFor="let expediente of expedientes.expedientesPorEstado"
+									class="relative px-2 py-1"
+								>
+									<div
+										class="absolute inset-0 rounded-r"
+										[ngClass]="{
+											'bg-green-50 dark:bg-green-400/20':
+												expediente.estado === 'Abiertos',
+											'bg-yellow-50 dark:bg-yellow-400/20':
+												expediente.estado === 'En Proceso',
+											'bg-blue-50 dark:bg-blue-400/20':
+												expediente.estado === 'Pendientes',
+											'bg-gray-50 dark:bg-gray-400/20':
+												expediente.estado === 'Cerrados'
+										}"
+										aria-hidden="true"
+										[style.width.%]="expediente.porcentaje"
+									></div>
+									<div class="relative flex justify-between space-x-2">
+										<div>{{ expediente.estado }}</div>
+										<div class="font-medium">{{ expediente.cantidad }}</div>
+									</div>
+								</li>
+
+								<!-- Empty state -->
+								<div
+									*ngIf="expedientes.expedientesPorEstado.length === 0"
+									class="text-center py-4"
+								>
+									<p class="text-sm text-gray-500"
+										>No hay expedientes registrados</p
+									>
+								</div>
+							</ng-container>
+						</ul>
+					</div>
+					<!-- Card footer -->
+					<div
+						class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60"
+					>
+						<a
+							class="cursor-pointer text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+							routerLink="/dossiers"
+							>Ver Todos los Expedientes -&gt;</a
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Reporte de asesorías -->
+		<div
+			*appRoleIdBased="[1]"
+			class="flex flex-col col-span-full sm:col-span-6 xl:col-span-4 bg-white dark:bg-gray-800 shadow-xs rounded-xl"
+		>
+			<header class="px-5 py-4 border-b border-gray-100 dark:border-gray-700/60">
+				<h2 class="font-semibold text-gray-800 dark:text-gray-100">Tipo de Asesorías</h2>
+			</header>
+			<div class="grow p-3">
+				<div class="flex flex-col h-full">
+					<!-- Card content -->
+					<div class="grow">
+						<ul
+							class="flex justify-between text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold px-2 space-x-2"
+						>
+							<li>Tipo</li>
+							<li>Sesiones</li>
+						</ul>
+
+						<ul class="space-y-1 text-sm text-gray-800 dark:text-gray-100 mt-3 mb-4">
+							<!-- Loading state -->
+							<app-loader
+								*ngIf="loadingAsesorias"
+								message="Cargando asesorías..."
+								size="md"
+							></app-loader>
+
+							<!-- Data content -->
+							<ng-container *ngIf="asesoriasPorTipo$ | async as asesorias">
+								<!-- Empty state -->
+								<div
+									*ngIf="asesorias.asesoriasPorTipo.length === 0"
+									class="text-center py-4"
+								>
+									<p class="text-sm text-gray-500"
+										>No hay asesorías registradas</p
+									>
+								</div>
+
+								<!-- Items dinámicos -->
+								<li
+									*ngFor="let asesoria of asesorias.asesoriasPorTipo"
+									class="relative px-2 py-1"
+								>
+									<div
+										class="absolute inset-0 bg-sky-100 dark:bg-sky-500/20 rounded-r"
+										aria-hidden="true"
+										[style.width.%]="asesoria.porcentaje"
+									></div>
+									<div class="relative flex justify-between space-x-2">
+										<div>{{ asesoria.tipo }}</div>
+										<div class="font-medium">{{ asesoria.cantidad }}</div>
+									</div>
+								</li>
+							</ng-container>
+						</ul>
+					</div>
+					<!-- Card footer -->
+					<div
+						class="text-center pt-4 pb-1 border-t border-gray-100 dark:border-gray-700/60"
+					>
+						<a
+							class="text-sm font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400"
+							href="#0"
+							>Ver Asesorías -&gt;</a
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

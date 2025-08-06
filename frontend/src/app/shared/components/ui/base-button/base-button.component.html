@@ -1,0 +1,20 @@
+<button
+	[class]="buttonClasses"
+	[disabled]="disabled"
+>
+	<app-icon
+		*ngIf="icon && (iconPosition === 'left' || iconOnly)"
+		[icon]="icon"
+		[size]="iconSize ? iconSize : size"
+		[color]="'text-gray-400 dark:text-gray-500'"
+		[ngClass]="'icon'"
+	></app-icon>
+	<ng-content *ngIf="!iconOnly"></ng-content>
+	<app-icon
+		*ngIf="icon && iconPosition === 'right' && !iconOnly"
+		[icon]="icon"
+		[size]="iconSize ? iconSize : size"
+		[color]="'text-gray-400 dark:text-gray-500'"
+		[ngClass]="'icon'"
+	></app-icon>
+</button>
